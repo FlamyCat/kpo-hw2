@@ -1,3 +1,5 @@
+package com.flamycat.kpohw2.model
+
 /**
  * Прибыль и убытки
  */

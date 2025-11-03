@@ -1,6 +1,6 @@
 package com.flamycat.kpohw2.model.category
 
-import MoneyFlowDirection
+import com.flamycat.kpohw2.model.MoneyFlowDirection
 
 data class CategoryDetails(
     val type: MoneyFlowDirection,
