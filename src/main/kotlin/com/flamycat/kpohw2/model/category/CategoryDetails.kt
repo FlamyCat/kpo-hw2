@@ -1,4 +1,4 @@
-package com.flamycat.kpohw2.category
+package com.flamycat.kpohw2.model.category
 
 import MoneyFlowDirection
 
