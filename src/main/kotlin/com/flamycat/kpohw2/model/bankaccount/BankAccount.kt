@@ -1,11 +1,11 @@
 package com.flamycat.kpohw2.model.bankaccount
 
-import com.flamycat.kpohw2.serialization.UuidSerializer
+import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
-import java.util.UUID
+import java.util.*
 
 @Serializable
 data class BankAccount(
     val details: BankAccountDetails,
-    @Serializable(with = UuidSerializer::class) val id: UUID = UUID.randomUUID()
+    @Contextual val id: UUID = UUID.randomUUID()
 )
