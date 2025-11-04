@@ -25,4 +25,10 @@ class BankAccountRepository(
     }
 
     fun getAccountIds() = accounts.keys
+
+    fun load(accounts: Map<UUID, BankAccount>) {
+        accounts.forEach { (accountId, account) ->
+            _accounts[accountId] = account
+        }
+    }
 }
