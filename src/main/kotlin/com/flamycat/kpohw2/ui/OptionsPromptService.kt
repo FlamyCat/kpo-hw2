@@ -14,7 +14,7 @@ class OptionsPromptService {
      * @return Выбранная опция
      */
     fun <OptionType: Option> promptOptions(
-        options: List<OptionType>, prompt: String?
+        options: List<OptionType>, prompt: String? = null
     ): OptionType {
         prompt?.let(::println)
 
