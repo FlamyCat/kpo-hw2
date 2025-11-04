@@ -24,4 +24,13 @@ class CategoryRepository(
     fun deleteCategory(categoryId: UUID) {
         _categories.remove(categoryId)
     }
+
+    /**
+     * Перезаписать таблицу категорий
+     */
+    fun load(categories: Map<UUID, Category>) {
+        categories.forEach { (categoryId, category) ->
+            _categories[categoryId] = category
+        }
+    }
 }
