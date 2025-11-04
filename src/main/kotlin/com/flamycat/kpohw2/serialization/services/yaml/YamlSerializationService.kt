@@ -23,5 +23,5 @@ class YamlSerializationService(
 
     override fun serialize(operationsTable: OperationsTable): String = Yaml.default.encodeToString(operationsTable)
 
-    override val title = "Экспорт (YAML)"
+    override val title = "YAML"
 }

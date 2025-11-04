@@ -23,5 +23,5 @@ class JsonSerializationService(
 
     override fun serialize(operationsTable: OperationsTable) = Json.encodeToString(operationsTable)
 
-    override val title: String = "Экспорт (JSON)"
+    override val title: String = "JSON"
 }

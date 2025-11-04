@@ -23,5 +23,5 @@ class YamlDeserializationService(
 
     override fun deserializeOperationsTable(serialized: String): OperationsTable = Yaml.default.decodeFromString(serialized)
 
-    override val title = "Импорт (YAML)"
+    override val title = "YAML"
 }

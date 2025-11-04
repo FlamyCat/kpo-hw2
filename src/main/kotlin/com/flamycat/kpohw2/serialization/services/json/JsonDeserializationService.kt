@@ -22,5 +22,5 @@ class JsonDeserializationService(
 
     override fun deserializeOperationsTable(serialized: String): OperationsTable = Json.decodeFromString(serialized)
 
-    override val title: String = "Импорт (JSON)"
+    override val title: String = "JSON"
 }
