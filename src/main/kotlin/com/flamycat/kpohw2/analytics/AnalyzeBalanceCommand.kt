@@ -12,6 +12,9 @@ class AnalyzeBalanceCommand(
         return balanceAnalyzerService.analyze(args.accountId)
     }
 
+    override val title: String
+        get() = "Баланс доходов и расходов"
+
     data class Args(
         val accountId: UUID
     )
