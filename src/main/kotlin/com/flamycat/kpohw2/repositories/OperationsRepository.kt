@@ -13,6 +13,8 @@ import java.util.*
 class OperationsRepository(
     private val operationFactory: OperationFactory
 ) {
+    private val _operations = mutableMapOf<UUID, MutableList<Operation>>()
+
     /**
      * Таблица операций.
      *
@@ -20,7 +22,8 @@ class OperationsRepository(
      *
      * Значение - список операций для счета.
      */
-    private val _operations = mutableMapOf<UUID, MutableList<Operation>>()
+    val operations: Map<UUID, List<Operation>>
+        get() = _operations
 
     fun addOperation(operationDetails: OperationDetails) {
         val operation = operationFactory.create(operationDetails)
