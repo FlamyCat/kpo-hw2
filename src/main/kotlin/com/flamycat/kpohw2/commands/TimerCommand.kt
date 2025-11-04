@@ -24,4 +24,7 @@ class TimedCommand<out T, in Args, InnerCommand: Command<T, Args>>(
             elapsed = elapsed
         )
     }
+
+    override val title: String
+        get() = innerCommand.title
 }
