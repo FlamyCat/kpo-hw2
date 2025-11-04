@@ -23,7 +23,7 @@ class ImportService(
                 )
             )
 
-        val paths = if (selectedFormat is JsonDeserializationService) {
+        val paths = if (selectedFormat.innerCommand is JsonDeserializationService) {
             JsonSerializationPaths
         } else {
             YamlSerializationPaths
