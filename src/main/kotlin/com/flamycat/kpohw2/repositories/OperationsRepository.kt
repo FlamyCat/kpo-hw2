@@ -38,4 +38,13 @@ class OperationsRepository(
     fun deleteOperation(accountId: UUID, operationId: UUID) {
         _operations[accountId]?.removeIf { it.id == operationId }
     }
+
+    /**
+     * Перезаписать таблицу операций.
+     */
+    fun load(operations: Map<UUID, MutableList<Operation>>) {
+        operations.forEach { (accountId, operationsForAccount) ->
+            _operations[accountId] = operationsForAccount
+        }
+    }
 }
