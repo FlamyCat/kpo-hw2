@@ -1,0 +1,18 @@
+package com.flamycat.kpohw2.analytics
+
+import com.flamycat.kpohw2.commands.Command
+import org.springframework.stereotype.Service
+import java.util.UUID
+
+@Service
+class AnalyzeBalanceCommand(
+    private val balanceAnalyzerService: BalanceAnalyzerService
+) : Command<BalanceAnalyzerService.Report?, AnalyzeBalanceCommand.Args> {
+    override fun execute(args: Args): BalanceAnalyzerService.Report? {
+        return balanceAnalyzerService.analyze(args.accountId)
+    }
+
+    data class Args(
+        val accountId: UUID
+    )
+}
