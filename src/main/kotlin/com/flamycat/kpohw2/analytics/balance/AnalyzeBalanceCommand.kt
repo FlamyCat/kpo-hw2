@@ -16,9 +16,7 @@ class AnalyzeBalanceCommand(
      * Выполнить команду.
      * @param args аргументы для сервиса аналитики
      */
-    override fun execute(args: AnalyzerArgs): BalanceAnalyzerService.Report? {
-        return balanceAnalyzerService.analyze(args.accountId)
-    }
+    override fun execute(args: AnalyzerArgs) = balanceAnalyzerService.analyze(args.accountId)
 
     override val title: String
         get() = "Баланс доходов и расходов"
