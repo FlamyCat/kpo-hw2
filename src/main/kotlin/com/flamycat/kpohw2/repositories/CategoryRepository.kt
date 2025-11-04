@@ -4,7 +4,9 @@ import com.flamycat.kpohw2.model.category.Category
 import com.flamycat.kpohw2.model.category.CategoryDetails
 import com.flamycat.kpohw2.model.category.CategoryFactory
 import org.springframework.stereotype.Repository
-import java.util.UUID
+import java.util.*
+
+typealias CategoryTable = Map<UUID, Category>
 
 @Repository
 class CategoryRepository(
@@ -12,7 +14,7 @@ class CategoryRepository(
 ) {
     private val _categories = mutableMapOf<UUID, Category>()
 
-    val categories: Map<UUID, Category>
+    val categories: CategoryTable
         get() = _categories
 
     fun addCategory(categoryDetails: CategoryDetails) {
@@ -28,7 +30,7 @@ class CategoryRepository(
     /**
      * Перезаписать таблицу категорий
      */
-    fun load(categories: Map<UUID, Category>) {
+    fun load(categories: CategoryTable) {
         categories.forEach { (categoryId, category) ->
             _categories[categoryId] = category
         }

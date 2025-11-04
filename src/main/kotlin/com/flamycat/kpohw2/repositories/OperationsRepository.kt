@@ -5,6 +5,9 @@ import com.flamycat.kpohw2.model.operation.OperationDetails
 import com.flamycat.kpohw2.model.operation.OperationFactory
 import org.springframework.stereotype.Repository
 import java.util.*
+import kotlin.collections.forEach
+
+typealias OperationsTable = Map<UUID, List<Operation>>
 
 /**
  * Хранилище операций (in-memory).
@@ -22,7 +25,7 @@ class OperationsRepository(
      *
      * Значение - список операций для счета.
      */
-    val operations: Map<UUID, List<Operation>>
+    val operations: OperationsTable
         get() = _operations
 
     fun addOperation(operationDetails: OperationDetails) {
@@ -42,9 +45,9 @@ class OperationsRepository(
     /**
      * Перезаписать таблицу операций.
      */
-    fun load(operations: Map<UUID, MutableList<Operation>>) {
+    fun load(operations: OperationsTable) {
         operations.forEach { (accountId, operationsForAccount) ->
-            _operations[accountId] = operationsForAccount
+            _operations[accountId] = operationsForAccount.toMutableList()
         }
     }
 }

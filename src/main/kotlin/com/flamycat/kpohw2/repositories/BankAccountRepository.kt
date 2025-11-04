@@ -6,12 +6,15 @@ import com.flamycat.kpohw2.model.bankaccount.BankAccountFactory
 import org.springframework.stereotype.Repository
 import java.util.UUID
 
+typealias BankAccountTable = Map<UUID, BankAccount>
+
 @Repository
 class BankAccountRepository(
     private val bankAccountFactory: BankAccountFactory
 ) {
+
     private val _accounts = mutableMapOf<UUID, BankAccount>()
-    val accounts: Map<UUID, BankAccount>
+    val accounts: BankAccountTable
         get() = _accounts
 
     fun addAccount(accountDetails: BankAccountDetails) {
@@ -26,7 +29,7 @@ class BankAccountRepository(
 
     fun getAccountIds() = accounts.keys
 
-    fun load(accounts: Map<UUID, BankAccount>) {
+    fun load(accounts: BankAccountTable) {
         accounts.forEach { (accountId, account) ->
             _accounts[accountId] = account
         }
