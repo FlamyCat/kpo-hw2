@@ -1,11 +1,10 @@
 package com.flamycat.kpohw2.commands
 
-import org.springframework.stereotype.Service
 import kotlin.time.Duration
 import kotlin.time.measureTime
 
 class TimedCommand<out T, in Args, InnerCommand: Command<T, Args>>(
-    private val innerCommand: InnerCommand
+    val innerCommand: InnerCommand
 ) : Command<TimedCommand.Output<T>, Args> {
     data class Output<out T>(
         val output: T,
