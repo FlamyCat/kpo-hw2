@@ -11,6 +11,8 @@ class IncomeAnalyzerService(
     private val operationsRepository: OperationsRepository,
     private val categoryRepository: CategoryRepository
 ): Analyzer<IncomeAnalyzerService.Report> {
+    // См. комментарий в ExpensesAnalyzerService
+    @Suppress("DuplicatedCode")
     override fun analyze(accountId: UUID): Report? {
         val incomeOperations = operationsRepository.getOperationsForAccount(accountId)
             ?.filter { it.details.type == MoneyFlowDirection.Income } ?: return null
