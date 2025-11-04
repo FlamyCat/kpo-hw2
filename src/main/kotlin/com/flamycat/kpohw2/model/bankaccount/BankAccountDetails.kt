@@ -1,5 +1,6 @@
 package com.flamycat.kpohw2.model.bankaccount
 
+import com.flamycat.kpohw2.ui.HumanReadable
 import kotlinx.serialization.Serializable
 
 /**
@@ -9,4 +10,9 @@ import kotlinx.serialization.Serializable
 data class BankAccountDetails(
     val name: String,
     var balance: Double
-)
+): HumanReadable {
+    override fun format() = buildString {
+        appendLine("Название: $name")
+        appendLine("Текущий баланс: $balance")
+    }
+}
