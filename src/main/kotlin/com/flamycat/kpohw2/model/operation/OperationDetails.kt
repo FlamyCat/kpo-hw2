@@ -7,8 +7,8 @@ import java.util.*
 data class OperationDetails(
     val type: MoneyFlowDirection,
     val bankAccountId: UUID,
-    val amount: Double,
-    val date: LocalDate,
-    val description: String = "",
-    val categoryId: UUID
+    var amount: Double,
+    var date: LocalDate,
+    var description: String = "",
+    var categoryId: UUID
 )
