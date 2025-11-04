@@ -4,5 +4,5 @@ interface IOSource {
     fun print(output: String)
     fun println(output: String = "")
 
-    fun readLine(): String?
+    fun readlnOrNull(): String?
 }
