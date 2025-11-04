@@ -7,16 +7,16 @@ import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.repositories.CategoryTable
 import com.flamycat.kpohw2.repositories.OperationsRepository
 import com.flamycat.kpohw2.repositories.OperationsTable
-import com.flamycat.kpohw2.serialization.services.ImportService
+import com.flamycat.kpohw2.serialization.services.DeserializationService
 import kotlinx.serialization.decodeFromString
 import org.springframework.stereotype.Service
 
 @Service
-class YamlImportService(
+class YamlDeserializationService(
     bankAccountRepository: BankAccountRepository,
     categoryRepository: CategoryRepository,
     operationsRepository: OperationsRepository
-): ImportService(bankAccountRepository, categoryRepository, operationsRepository) {
+): DeserializationService(bankAccountRepository, categoryRepository, operationsRepository) {
     override fun deserializeBankAccountTable(serialized: String): BankAccountTable = Yaml.default.decodeFromString(serialized)
 
     override fun deserializeCategoryTable(serialized: String): CategoryTable = Yaml.default.decodeFromString(serialized)

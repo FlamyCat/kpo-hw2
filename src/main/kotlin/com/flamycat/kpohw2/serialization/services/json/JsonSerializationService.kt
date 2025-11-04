@@ -6,21 +6,22 @@ import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.repositories.CategoryTable
 import com.flamycat.kpohw2.repositories.OperationsRepository
 import com.flamycat.kpohw2.repositories.OperationsTable
-import com.flamycat.kpohw2.serialization.services.ImportService
+import com.flamycat.kpohw2.serialization.services.SerializationService
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import org.springframework.stereotype.Service
 
 @Service
-class JsonImportService(
+class JsonSerializationService(
     bankAccountRepository: BankAccountRepository,
     categoryRepository: CategoryRepository,
     operationsRepository: OperationsRepository
-): ImportService(bankAccountRepository, categoryRepository, operationsRepository) {
-    override fun deserializeBankAccountTable(serialized: String): BankAccountTable = Json.decodeFromString(serialized)
+): SerializationService(bankAccountRepository, categoryRepository, operationsRepository) {
+    override fun serialize(bankAccountTable: BankAccountTable) = Json.encodeToString(bankAccountTable)
 
-    override fun deserializeCategoryTable(serialized: String): CategoryTable = Json.decodeFromString(serialized)
+    override fun serialize(categoryTable: CategoryTable) = Json.encodeToString(categoryTable)
 
-    override fun deserializeOperationsTable(serialized: String): OperationsTable = Json.decodeFromString(serialized)
+    override fun serialize(operationsTable: OperationsTable) = Json.encodeToString(operationsTable)
 
-    override val title: String = "Импорт (JSON)"
+    override val title: String = "Экспорт (JSON)"
 }

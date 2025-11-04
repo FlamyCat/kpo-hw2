@@ -9,7 +9,7 @@ import java.nio.file.Paths
 import java.nio.file.StandardOpenOption
 
 @Service
-abstract class ExportService(
+abstract class SerializationService(
     protected val bankAccountRepository: BankAccountRepository,
     protected val categoryRepository: CategoryRepository,
     protected val operationsRepository: OperationsRepository

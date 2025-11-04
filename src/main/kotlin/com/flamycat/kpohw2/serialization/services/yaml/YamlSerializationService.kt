@@ -7,16 +7,16 @@ import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.repositories.CategoryTable
 import com.flamycat.kpohw2.repositories.OperationsRepository
 import com.flamycat.kpohw2.repositories.OperationsTable
-import com.flamycat.kpohw2.serialization.services.ExportService
+import com.flamycat.kpohw2.serialization.services.SerializationService
 import kotlinx.serialization.encodeToString
 import org.springframework.stereotype.Service
 
 @Service
-class YamlExportService(
+class YamlSerializationService(
     bankAccountRepository: BankAccountRepository,
     categoryRepository: CategoryRepository,
     operationsRepository: OperationsRepository
-): ExportService(bankAccountRepository, categoryRepository, operationsRepository) {
+): SerializationService(bankAccountRepository, categoryRepository, operationsRepository) {
     override fun serialize(bankAccountTable: BankAccountTable): String = Yaml.default.encodeToString(bankAccountTable)
 
     override fun serialize(categoryTable: CategoryTable): String = Yaml.default.encodeToString(categoryTable)

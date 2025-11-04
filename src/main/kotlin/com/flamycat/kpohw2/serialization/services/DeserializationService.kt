@@ -8,7 +8,7 @@ import java.nio.file.Files
 import java.nio.file.Paths
 
 @Service
-abstract class ImportService(
+abstract class DeserializationService(
     protected val bankAccountRepository: BankAccountRepository,
     protected val categoryRepository: CategoryRepository,
     protected val operationsRepository: OperationsRepository
