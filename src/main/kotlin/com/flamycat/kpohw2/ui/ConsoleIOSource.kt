@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component
 
 @Component
 @Profile(PRODUCTION)
-class ConsoleIoSource : IoSource {
+class ConsoleIOSource : IOSource {
     override fun print(output: String) {
         kotlin.io.print(output)
     }

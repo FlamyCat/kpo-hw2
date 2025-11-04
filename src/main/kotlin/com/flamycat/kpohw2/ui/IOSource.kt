@@ -1,6 +1,6 @@
 package com.flamycat.kpohw2.ui
 
-interface IoSource {
+interface IOSource {
     fun print(output: String)
     fun println(output: String = "")
 
