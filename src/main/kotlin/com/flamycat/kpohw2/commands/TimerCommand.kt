@@ -5,18 +5,18 @@ import kotlin.time.Duration
 import kotlin.time.measureTime
 
 @Service
-class TimedCommand<out T, InnerCommand: Command<T>>(
+class TimedCommand<out T, in Args, InnerCommand: Command<T, Args>>(
     private val innerCommand: InnerCommand
-) : Command<TimedCommand.Output<T>> {
+) : Command<TimedCommand.Output<T>, Args> {
     data class Output<out T>(
         val output: T,
         val elapsed: Duration
     )
 
-    override fun execute(): Output<T> {
+    override fun execute(args: Args): Output<T> {
         var commandOutput: T
         val elapsed = measureTime { 
-            commandOutput = innerCommand.execute()
+            commandOutput = innerCommand.execute(args)
         }
         
         return Output(
