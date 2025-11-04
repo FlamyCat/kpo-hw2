@@ -1,10 +1,11 @@
-package com.flamycat.kpohw2.analytics
+package com.flamycat.kpohw2.analytics.income
 
+import com.flamycat.kpohw2.analytics.Analyzer
 import com.flamycat.kpohw2.model.MoneyFlowDirection
 import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.repositories.OperationsRepository
 import org.springframework.stereotype.Service
-import java.util.*
+import java.util.UUID
 
 @Service
 class IncomeAnalyzerService(
