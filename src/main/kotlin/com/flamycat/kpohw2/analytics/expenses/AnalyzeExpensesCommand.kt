@@ -3,7 +3,6 @@ package com.flamycat.kpohw2.analytics.expenses
 import com.flamycat.kpohw2.analytics.AnalyzerArgs
 import com.flamycat.kpohw2.commands.Command
 import org.springframework.stereotype.Service
-import java.util.UUID
 
 /**
  * Проанализировать расходы.
