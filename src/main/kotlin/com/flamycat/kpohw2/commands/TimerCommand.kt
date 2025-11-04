@@ -4,7 +4,6 @@ import org.springframework.stereotype.Service
 import kotlin.time.Duration
 import kotlin.time.measureTime
 
-@Service
 class TimedCommand<out T, in Args, InnerCommand: Command<T, Args>>(
     private val innerCommand: InnerCommand
 ) : Command<TimedCommand.Output<T>, Args> {
