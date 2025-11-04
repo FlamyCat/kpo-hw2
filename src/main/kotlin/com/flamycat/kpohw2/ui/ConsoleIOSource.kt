@@ -16,4 +16,5 @@ class ConsoleIOSource : IOSource {
     }
 
     override fun readlnOrNull() = kotlin.io.readlnOrNull()
+    override fun readln() = kotlin.io.readln()
 }
