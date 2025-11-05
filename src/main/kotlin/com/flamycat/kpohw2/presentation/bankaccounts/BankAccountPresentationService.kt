@@ -20,22 +20,8 @@ class BankAccountPresentationService(
         println(accountDetails.format())
     }
 
-    sealed class Commands {
-        @Service
-        class ShowAll(val presentationService: BankAccountPresentationService): Commands(), Command<Unit, Unit> {
-            override fun execute(args: Unit) {
-                presentationService.displayAllAccounts()
-            }
-
-            override val title = "Все счета"
-        }
-
-        class ShowSpecific(val presentationService: BankAccountPresentationService): Commands(), Command<Unit, UUID> {
-            override fun execute(args: UUID) {
-                presentationService.displayAccountDetails(args)
-            }
-
-            override val title = "Конкретный счет"
-        }
-    }
+    /**
+     * Интерфейс-маркер для команд-подменю
+     */
+    interface Submenu
 }
