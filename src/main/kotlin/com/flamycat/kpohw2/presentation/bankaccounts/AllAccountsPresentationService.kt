@@ -1,5 +1,6 @@
 package com.flamycat.kpohw2.presentation.bankaccounts
 
+import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.repositories.BankAccountRepository
 import org.springframework.stereotype.Service
 
