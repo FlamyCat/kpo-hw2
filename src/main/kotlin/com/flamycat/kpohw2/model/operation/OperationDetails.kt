@@ -12,7 +12,7 @@ data class OperationDetails(
     val type: MoneyFlowDirection,
     @Contextual val bankAccountId: UUID,
     var amount: Double,
-    @Contextual var date: LocalDate,
+    var date: LocalDate,
     var description: String = "",
-    @Contextual var categoryId: UUID
 )
+    var categoryId: UUID
