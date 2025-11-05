@@ -14,5 +14,14 @@ data class OperationDetails(
     var amount: Double,
     var date: LocalDate,
     var description: String = "",
-)
     var categoryId: UUID
+): HumanReadable {
+    override fun format() = buildString {
+        appendLine("ID счета: $bankAccountId")
+        appendLine("Тип: $type")
+        appendLine("Сумма: $amount")
+        appendLine("Дата: $date")
+        appendLine("Описание: $description")
+        appendLine("ID категории: $categoryId")
+    }
+}
