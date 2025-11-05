@@ -17,4 +17,14 @@ class BankAccountPresentationService(
      * Интерфейс-маркер для команд-подменю
      */
     interface Submenu: Command<Unit, Unit>
+
+    class ExecuteCommand(
+        private val service: BankAccountPresentationService
+    ): Command<Unit, Unit> {
+        override fun execute(args: Unit) {
+            service.promptAndExecuteNextAction()
+        }
+
+        override val title = "Посмотреть информацию о счетах в банке"
+    }
 }
