@@ -1,27 +1,20 @@
 package com.flamycat.kpohw2.presentation.bankaccounts
 
 import com.flamycat.kpohw2.commands.Command
-import com.flamycat.kpohw2.repositories.BankAccountRepository
+import com.flamycat.kpohw2.ui.OptionsPromptService
 import org.springframework.stereotype.Service
-import java.util.UUID
 
 @Service
 class BankAccountPresentationService(
-    private val bankAccountRepository: BankAccountRepository,
-    val commands: List<Commands>
+    private val submenus: List<Submenu>,
+    private val optionsPromptService: OptionsPromptService
 ) {
-    fun displayAccountDetails(accountId: UUID) {
-        val accountDetails = bankAccountRepository.accounts[accountId]?.details ?: run {
-            println("Аккаунт с таким ID не найден")
-            return
-        }
-
-        println("Детали аккаунта $accountId:")
-        println(accountDetails.format())
+    fun promptAndExecuteNextAction() {
+        optionsPromptService.promptOptions(submenus, "Что именно Вы хотите посмотреть?").execute(Unit)
     }
 
     /**
      * Интерфейс-маркер для команд-подменю
      */
-    interface Submenu
+    interface Submenu: Command<Unit, Unit>
 }
