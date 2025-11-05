@@ -11,4 +11,14 @@ class AllAccountsPresentationService(private val bankAccountRepository: BankAcco
             println(it.format())
         }
     }
+
+    class ExecuteCommand(
+        private val allAccountsPresentationService: AllAccountsPresentationService
+    ): Command<Unit, Unit>, BankAccountPresentationService.Submenu {
+        override fun execute(args: Unit) {
+            allAccountsPresentationService.displayAllAccounts()
+        }
+
+        override val title = "Все счета"
+    }
 }
