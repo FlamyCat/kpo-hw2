@@ -1,11 +1,35 @@
 package com.flamycat.kpohw2
 
+import com.flamycat.kpohw2.ui.MainPageSubmenu
+import com.flamycat.kpohw2.ui.OptionsPromptService
+import org.springframework.beans.factory.getBean
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 
 @SpringBootApplication
-class KpoHw2Application
+class KpoHw2Application(
+    private val submenus: List<MainPageSubmenu>,
+    private val optionsPromptService: OptionsPromptService
+) {
+    fun run() {
+        while (true) {
+            try {
+                val selectedSubmenu = optionsPromptService.promptOptions(
+                    submenus,
+                    "Добро пожаловать! Выберите действие:"
+                )
+                selectedSubmenu.execute(Unit)
+            } catch (e: Exception) {
+                println("Произошла ошибка: ${e.message}")
+                e.printStackTrace()
+            }
+        }
+    }
+}
 
 fun main(args: Array<String>) {
-    runApplication<KpoHw2Application>(*args)
+    val context = runApplication<KpoHw2Application>(*args)
+
+    val application = context.getBean<KpoHw2Application>()
+    application.run()
 }
