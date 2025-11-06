@@ -13,6 +13,11 @@ class OperationDeletionService(
     private val bankAccountRepository: BankAccountRepository
 ) {
     fun promptIdsAndDelete() {
+        if (operationsRepository.operations.isEmpty()) {
+            println("В банке не зарегистрирован ни один счет, нет операций для удаления")
+            return
+        }
+
         val accountId = promptUuid()
         val operations = operationsRepository.getOperationsForAccount(accountId)
         if (operations.isNullOrEmpty()) {
