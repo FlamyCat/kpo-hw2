@@ -15,7 +15,8 @@ class OptionsPromptService {
      */
     fun <OptionType: Option> promptOptions(
         options: List<OptionType>, prompt: String? = null
-    ): OptionType {
+    ): OptionType? {
+        if (options.isEmpty()) return null
         prompt?.let(::println)
 
         options.forEachIndexed { index, option ->
