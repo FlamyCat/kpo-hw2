@@ -35,4 +35,10 @@ class CategoryRepository(
             _categories[categoryId] = category
         }
     }
+
+    fun updateCategory(categoryId: UUID, newCategoryDetails: CategoryDetails) {
+        _categories[categoryId]?.let {
+            it.details = newCategoryDetails
+        }
+    }
 }

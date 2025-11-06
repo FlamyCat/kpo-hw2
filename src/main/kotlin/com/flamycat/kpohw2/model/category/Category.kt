@@ -7,7 +7,7 @@ import java.util.*
 
 @Serializable
 data class Category(
-    val details: CategoryDetails,
+    var details: CategoryDetails,
     @Contextual val id: UUID = UUID.randomUUID()
 ): HumanReadable {
     override fun format() = buildString {
