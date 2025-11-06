@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service
 class BankAccountDeletionService(
     private val bankAccountRepository: BankAccountRepository
 ) {
+    @Suppress("DuplicatedCode")
     fun promptIdAndDelete() {
         val accountId = promptUuid()
         val account = bankAccountRepository.accounts[accountId]
