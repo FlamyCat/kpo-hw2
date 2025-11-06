@@ -1,5 +1,7 @@
 package com.flamycat.kpohw2.model
 
+import com.flamycat.kpohw2.ui.Option
+
 /**
  * Прибыль и убытки
  */
@@ -11,4 +13,14 @@ enum class MoneyFlowDirection {
     } else {
         "Расходы"
     }
+}
+
+/**
+ * Класс-обертка, позволяющий использовать значения MoneyFlowDirection внутри OptionsPrompt
+ */
+class MoneyFlowDirectionOption(val type: MoneyFlowDirection) : Option {
+    override val title: String
+        get() = type.toString()
+
+    override fun toString() = title
 }
