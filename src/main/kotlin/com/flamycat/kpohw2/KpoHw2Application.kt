@@ -12,11 +12,12 @@ class KpoHw2Application(
     private val optionsPromptService: OptionsPromptService
 ) {
     fun run() {
+        println("Добро пожаловать в банк!")
         while (true) {
             try {
                 val selectedSubmenu = optionsPromptService.promptOptions(
                     submenus,
-                    "Добро пожаловать! Выберите действие:"
+                    "Выберите действие:"
                 )
                 selectedSubmenu!!.execute(Unit)
             } catch (e: Exception) {
