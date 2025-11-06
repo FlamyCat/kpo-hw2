@@ -40,4 +40,10 @@ class BankAccountRepository(
             it.details.balance += amount
         }
     }
+
+    fun updateAccount(accountId: UUID, newAccountDetails: BankAccountDetails) {
+        _accounts[accountId]?.let {
+            it.details = newAccountDetails
+        }
+    }
 }
