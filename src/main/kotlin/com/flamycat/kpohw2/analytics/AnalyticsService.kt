@@ -1,7 +1,5 @@
-package com.flamycat.kpohw2
+package com.flamycat.kpohw2.analytics
 
-import com.flamycat.kpohw2.analytics.Analyzer
-import com.flamycat.kpohw2.analytics.AnalyzerArgs
 import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.commands.TimedCommand
 import com.flamycat.kpohw2.repositories.BankAccountRepository
