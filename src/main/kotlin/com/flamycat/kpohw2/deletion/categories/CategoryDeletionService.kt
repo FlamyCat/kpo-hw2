@@ -11,6 +11,11 @@ class CategoryDeletionService(
 ) {
     @Suppress("DuplicatedCode")
     fun promptIdAndDelete() {
+        if (categoryRepository.categories.isEmpty()) {
+            println("Список категорий пуст, нечего удалять")
+            return
+        }
+
         val categoryId = promptUuid()
         val category = categoryRepository.categories[categoryId]
         if (category != null) {
