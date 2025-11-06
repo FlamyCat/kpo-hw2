@@ -2,6 +2,7 @@ package com.flamycat.kpohw2.presentation.bankaccounts
 
 import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.repositories.BankAccountRepository
+import com.flamycat.kpohw2.ui.promptUuid
 import org.springframework.stereotype.Service
 import java.util.UUID
 
@@ -15,19 +16,6 @@ class SpecificAccountPresentationService(private val bankAccountRepository: Bank
 
         println("Детали аккаунта $accountId:")
         println(accountDetails.format())
-    }
-
-    fun promptUuid(): UUID {
-        print("Введите ID интересующего вас счета (в формате UUID): ")
-        while (true) {
-            try {
-                return readln().let {
-                    UUID.fromString(it)
-                }
-            } catch (_: IllegalArgumentException) {
-                print("Введен невалидный UUID, попробуйте еще раз: ")
-            }
-        }
     }
 
     fun promptIdAndShow() {
