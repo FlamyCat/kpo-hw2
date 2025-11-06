@@ -3,7 +3,7 @@ package com.flamycat.kpohw2.model.operation
 import com.flamycat.kpohw2.ui.HumanReadable
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
-import java.util.UUID
+import java.util.*
 
 @Serializable
 data class Operation(

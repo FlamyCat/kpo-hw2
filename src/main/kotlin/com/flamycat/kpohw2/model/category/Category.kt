@@ -1,10 +1,9 @@
 package com.flamycat.kpohw2.model.category
 
-import com.flamycat.kpohw2.serialization.UuidSerializer
 import com.flamycat.kpohw2.ui.HumanReadable
 import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
-import java.util.UUID
+import java.util.*
 
 @Serializable
 data class Category(
