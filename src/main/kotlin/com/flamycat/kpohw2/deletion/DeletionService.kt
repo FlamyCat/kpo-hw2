@@ -11,7 +11,7 @@ class DeletionService(
     private val optionsPromptService: OptionsPromptService
 ) {
     fun promptAndExecuteNextAction() {
-        optionsPromptService.promptOptions(submenus, "Что именно Вы хотите удалить?").execute(Unit)
+        optionsPromptService.promptOptions(submenus, "Что именно Вы хотите удалить?")?.execute(Unit)
     }
 
     interface Submenu: Command<Unit, Unit>
