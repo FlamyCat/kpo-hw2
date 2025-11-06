@@ -12,6 +12,11 @@ class BankAccountEditingService(
     private val bankAccountRepository: BankAccountRepository
 ) {
     fun promptIdAndEdit() {
+        if (bankAccountRepository.accounts.isEmpty()) {
+            println("В банке нет счетов")
+            return
+        }
+
         val accountId = promptAccountId()
 
         val currentAccount = bankAccountRepository.accounts[accountId]
