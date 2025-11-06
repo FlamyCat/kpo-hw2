@@ -17,11 +17,11 @@ class JsonSerializationService(
     categoryRepository: CategoryRepository,
     operationsRepository: OperationsRepository
 ): SerializationService(bankAccountRepository, categoryRepository, operationsRepository) {
-    override fun serialize(bankAccountTable: BankAccountTable) = json.encodeToString(bankAccountTable)
+    override fun serializeBankAccount(bankAccountTable: BankAccountTable) = json.encodeToString(bankAccountTable)
 
-    override fun serialize(categoryTable: CategoryTable) = json.encodeToString(categoryTable)
+    override fun serializeCategoryTable(categoryTable: CategoryTable) = json.encodeToString(categoryTable)
 
-    override fun serialize(operationsTable: OperationsTable) = json.encodeToString(operationsTable)
+    override fun serializeOperationsTable(operationsTable: OperationsTable) = json.encodeToString(operationsTable)
 
     override val title: String = "JSON"
 }

@@ -14,14 +14,14 @@ abstract class SerializationService(
     protected val categoryRepository: CategoryRepository,
     protected val operationsRepository: OperationsRepository
 ): Command<Unit, SerializationPaths> {
-    abstract fun serialize(bankAccountTable: BankAccountTable): String
-    abstract fun serialize(categoryTable: CategoryTable): String
-    abstract fun serialize(operationsTable: OperationsTable): String
+    abstract fun serializeBankAccount(bankAccountTable: BankAccountTable): String
+    abstract fun serializeCategoryTable(categoryTable: CategoryTable): String
+    abstract fun serializeOperationsTable(operationsTable: OperationsTable): String
 
     override fun execute(args: SerializationPaths) {
-        writeToFile(args.bankAccountTable, serialize(bankAccountRepository.accounts))
-        writeToFile(args.categoryTable, serialize(categoryRepository.categories))
-        writeToFile(args.operationsTable, serialize(operationsRepository.operations))
+        writeToFile(args.bankAccountTable, serializeBankAccount(bankAccountRepository.accounts))
+        writeToFile(args.categoryTable, serializeCategoryTable(categoryRepository.categories))
+        writeToFile(args.operationsTable, serializeOperationsTable(operationsRepository.operations))
     }
 
     private fun writeToFile(path: String, content: String) {
