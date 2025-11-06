@@ -19,7 +19,7 @@ class OptionsPromptService {
         prompt?.let(::println)
 
         options.forEachIndexed { index, option ->
-            println("${index + 1}) $option")
+            println("${index + 1}) ${option.title}")
         }
 
         print("Введите номер желаемой опции из списка: ")
