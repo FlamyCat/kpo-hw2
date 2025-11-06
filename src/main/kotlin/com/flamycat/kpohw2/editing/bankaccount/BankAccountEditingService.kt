@@ -65,6 +65,7 @@ class BankAccountEditingService(
         }
     }
 
+    @Service
     class ExecuteCommand(
         private val service: BankAccountEditingService
     ): EditingService.Submenu {

@@ -156,7 +156,7 @@ class OperationEditingService(
         }
     }
 
-
+    @Service
     class ExecuteCommand(
         private val service: OperationEditingService
     ): EditingService.Submenu {
