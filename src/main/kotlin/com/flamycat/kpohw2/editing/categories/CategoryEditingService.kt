@@ -17,6 +17,11 @@ class CategoryEditingService(
 
     @Suppress("DuplicatedCode")
     fun promptIdAndEdit() {
+        if (categoryRepository.categories.isEmpty()) {
+            println("Список категорий пуст, нечего редактировать")
+            return
+        }
+
         val categoryId = promptCategoryId()
 
         val currentCategory = categoryRepository.categories[categoryId]
