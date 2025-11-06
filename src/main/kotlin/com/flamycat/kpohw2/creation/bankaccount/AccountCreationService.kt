@@ -47,6 +47,7 @@ class BankAccountCreationService(
         }
     }
 
+    @Service
     class ExecuteCommand(
         private val service: BankAccountCreationService
     ): CreationService.Submenu {

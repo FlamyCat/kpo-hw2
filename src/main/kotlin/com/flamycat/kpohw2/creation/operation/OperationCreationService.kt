@@ -113,6 +113,7 @@ class OperationCreationService(
         return promptUuid()
     }
 
+    @Service
     class ExecuteCommand(
         private val service: OperationCreationService
     ): CreationService.Submenu {

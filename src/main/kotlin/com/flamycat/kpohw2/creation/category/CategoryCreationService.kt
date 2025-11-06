@@ -41,6 +41,7 @@ class CategoryCreationService(
         return selectedWrapper!!.type
     }
 
+    @Service
     class ExecuteCommand(
         private val service: CategoryCreationService
     ): CreationService.Submenu {
