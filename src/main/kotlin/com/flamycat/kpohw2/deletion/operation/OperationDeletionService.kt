@@ -51,6 +51,7 @@ class OperationDeletionService(
         return input in setOf("y", "yes", "да", "д")
     }
 
+    @Service
     class ExecuteCommand(
         private val service: OperationDeletionService
     ): DeletionService.Submenu {

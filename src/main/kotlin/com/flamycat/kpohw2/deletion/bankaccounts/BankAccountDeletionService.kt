@@ -21,6 +21,7 @@ class BankAccountDeletionService(
         }
     }
 
+    @Service
     class ExecuteCommand(
         private val service: BankAccountDeletionService
     ): DeletionService.Submenu {

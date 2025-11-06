@@ -21,6 +21,7 @@ class CategoryDeletionService(
         }
     }
 
+    @Service
     class ExecuteCommand(
         private val service: CategoryDeletionService
     ): DeletionService.Submenu {
