@@ -60,7 +60,7 @@ class CategoryEditingService(
             return currentType
         }
 
-        val allTypes = listOf(MoneyFlowDirectionOption(MoneyFlowDirection.Income), MoneyFlowDirectionOption(MoneyFlowDirection.Expense))
+        val allTypes = MoneyFlowDirection.entries.map(::MoneyFlowDirectionOption)
         val selectedWrapper = optionsPromptService.promptOptions(allTypes, "Выберите новый тип категории:")
         return selectedWrapper.type
     }
