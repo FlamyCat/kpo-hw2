@@ -3,6 +3,7 @@ package com.flamycat.kpohw2.analytics
 import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.commands.TimedCommand
 import com.flamycat.kpohw2.repositories.BankAccountRepository
+import com.flamycat.kpohw2.ui.MainPageSubmenu
 import com.flamycat.kpohw2.ui.Option
 import com.flamycat.kpohw2.ui.OptionsPromptService
 import org.springframework.stereotype.Service
@@ -39,5 +40,20 @@ class AnalyticsService(
     class UuidOption(val uuid: UUID): Option {
         override val title: String
             get() = uuid.toString()
+    }
+
+    class ExecuteCommand(
+        private var analyticsService: AnalyticsService
+    ): MainPageSubmenu {
+        override fun execute(args: Unit) {
+            val report = analyticsService.execute(args)
+            println("Время выполнения: ${report.elapsed}")
+            println("Отчет:")
+            println(report.output)
+        }
+
+        override val title: String
+            get() = analyticsService.title
+
     }
 }
