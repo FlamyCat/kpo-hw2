@@ -13,6 +13,10 @@ enum class MoneyFlowDirection {
     } else {
         "Расходы"
     }
+
+    companion object {
+        val options = MoneyFlowDirection.entries.map(::MoneyFlowDirectionOption)
+    }
 }
 
 /**

@@ -2,7 +2,6 @@ package com.flamycat.kpohw2.creation.operation
 
 import com.flamycat.kpohw2.creation.CreationService
 import com.flamycat.kpohw2.model.MoneyFlowDirection
-import com.flamycat.kpohw2.model.MoneyFlowDirectionOption
 import com.flamycat.kpohw2.model.operation.OperationDetails
 import com.flamycat.kpohw2.repositories.BankAccountRepository
 import com.flamycat.kpohw2.repositories.CategoryRepository
@@ -58,7 +57,7 @@ class OperationCreationService(
     }
 
     private fun promptType(): MoneyFlowDirection {
-        val allTypes = MoneyFlowDirection.entries.map { MoneyFlowDirectionOption(it) }
+        val allTypes = MoneyFlowDirection.options
         val selectedWrapper = optionsPromptService.promptOptions(allTypes, "Выберите тип операции:")
         return selectedWrapper.type
     }

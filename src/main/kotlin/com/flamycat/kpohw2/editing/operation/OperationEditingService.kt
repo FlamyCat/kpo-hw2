@@ -2,7 +2,6 @@ package com.flamycat.kpohw2.editing.operation
 
 import com.flamycat.kpohw2.editing.EditingService
 import com.flamycat.kpohw2.model.MoneyFlowDirection
-import com.flamycat.kpohw2.model.MoneyFlowDirectionOption
 import com.flamycat.kpohw2.model.operation.OperationDetails
 import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.repositories.OperationsRepository
@@ -82,7 +81,7 @@ class OperationEditingService(
             return currentType
         }
 
-        val allTypes = MoneyFlowDirection.entries.map { MoneyFlowDirectionOption(it) }
+        val allTypes = MoneyFlowDirection.options
         val selectedWrapper = optionsPromptService.promptOptions(allTypes, "Выберите новый тип операции:")
         return selectedWrapper.type
     }
