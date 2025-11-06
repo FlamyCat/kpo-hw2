@@ -23,6 +23,7 @@ class KpoHw2Application(
             } catch (e: Exception) {
                 println("Произошла ошибка: ${e.message}")
                 e.printStackTrace()
+                return
             }
         }
     }
