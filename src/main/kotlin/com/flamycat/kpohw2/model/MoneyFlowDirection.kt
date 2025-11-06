@@ -22,7 +22,7 @@ enum class MoneyFlowDirection {
 /**
  * Класс-обертка, позволяющий использовать значения MoneyFlowDirection внутри OptionsPrompt
  */
-class MoneyFlowDirectionOption(val type: MoneyFlowDirection) : Option {
+class MoneyFlowDirectionOption(val type: MoneyFlowDirection): Option {
     override val title: String
         get() = type.toString()
 
