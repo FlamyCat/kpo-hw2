@@ -50,4 +50,8 @@ class OperationsRepository(
             _operations[accountId] = operationsForAccount.toMutableList()
         }
     }
+
+    fun updateOperation(accountId: UUID, operationId: UUID, newOperationDetails: OperationDetails) {
+        _operations[accountId]?.find { it.id == operationId }?.details = newOperationDetails
+    }
 }
