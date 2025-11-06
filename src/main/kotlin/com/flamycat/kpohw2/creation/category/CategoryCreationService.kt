@@ -38,7 +38,7 @@ class CategoryCreationService(
     private fun promptType(): MoneyFlowDirection {
         val allTypes = MoneyFlowDirection.options
         val selectedWrapper = optionsPromptService.promptOptions(allTypes, "Выберите тип категории:")
-        return selectedWrapper.type
+        return selectedWrapper!!.type
     }
 
     class ExecuteCommand(

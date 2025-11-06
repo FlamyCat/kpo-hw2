@@ -22,7 +22,7 @@ class AccountOperationPresentationService(
             return
         }
 
-        optionsPromptService.promptOptions(submenus, "Какие операции по счёту $accountId вы хотите посмотреть?")
+        optionsPromptService.promptOptions(submenus, "Какие операции по счёту $accountId вы хотите посмотреть?")!!
             .execute(accountId)
     }
 

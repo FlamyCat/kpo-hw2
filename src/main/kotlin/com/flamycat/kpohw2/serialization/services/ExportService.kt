@@ -17,7 +17,7 @@ class ExportService(
         val selectedFormat = TimedCommand(
             optionsPromptService.promptOptions(
                 options = serializers, prompt = "Выберите формат данных:"
-            )
+            )!!
         )
 
         val paths = if (selectedFormat.innerCommand is JsonSerializationService) {

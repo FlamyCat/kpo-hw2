@@ -10,7 +10,7 @@ class CategoriesPresentationService(
     private val optionsPromptService: OptionsPromptService
 ) {
     fun promptAndExecuteNextAction() {
-        optionsPromptService.promptOptions(submenus, "Что именно Вы хотите посмотреть?").execute(Unit)
+        optionsPromptService.promptOptions(submenus, "Что именно Вы хотите посмотреть?")!!.execute(Unit)
     }
 
     /**

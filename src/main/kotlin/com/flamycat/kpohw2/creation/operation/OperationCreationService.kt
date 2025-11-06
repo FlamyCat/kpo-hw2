@@ -59,7 +59,7 @@ class OperationCreationService(
     private fun promptType(): MoneyFlowDirection {
         val allTypes = MoneyFlowDirection.options
         val selectedWrapper = optionsPromptService.promptOptions(allTypes, "Выберите тип операции:")
-        return selectedWrapper.type
+        return selectedWrapper!!.type
     }
 
     private fun promptAmount(): Double {

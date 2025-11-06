@@ -11,7 +11,7 @@ class CreationService(
     private val optionsPromptService: OptionsPromptService
 ) {
     fun promptAndExecuteNextAction() {
-        optionsPromptService.promptOptions(submenus, "Что именно Вы хотите добавить?").execute(Unit)
+        optionsPromptService.promptOptions(submenus, "Что именно Вы хотите добавить?")!!.execute(Unit)
     }
 
     interface Submenu: Command<Unit, Unit>

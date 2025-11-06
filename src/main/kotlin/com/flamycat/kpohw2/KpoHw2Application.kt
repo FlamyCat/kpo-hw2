@@ -18,7 +18,7 @@ class KpoHw2Application(
                     submenus,
                     "Добро пожаловать! Выберите действие:"
                 )
-                selectedSubmenu.execute(Unit)
+                selectedSubmenu!!.execute(Unit)
             } catch (e: Exception) {
                 println("Произошла ошибка: ${e.message}")
                 e.printStackTrace()

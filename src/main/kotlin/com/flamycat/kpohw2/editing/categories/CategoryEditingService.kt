@@ -61,7 +61,7 @@ class CategoryEditingService(
 
         val allTypes = MoneyFlowDirection.options
         val selectedWrapper = optionsPromptService.promptOptions(allTypes, "Выберите новый тип категории:")
-        return selectedWrapper.type
+        return selectedWrapper!!.type
     }
 
     class ExecuteCommand(

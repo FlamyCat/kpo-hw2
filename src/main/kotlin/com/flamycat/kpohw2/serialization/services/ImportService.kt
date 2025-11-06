@@ -20,7 +20,7 @@ class ImportService(
                 optionsPromptService.promptOptions(
                     options = deserializationServices,
                     prompt = "Выберите формат данных:"
-                )
+                )!!
             )
 
         val paths = if (selectedFormat.innerCommand is JsonDeserializationService) {
