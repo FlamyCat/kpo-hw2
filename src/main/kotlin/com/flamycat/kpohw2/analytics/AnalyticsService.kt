@@ -14,9 +14,14 @@ class AnalyticsService(
     private val bankAccountRepository: BankAccountRepository,
     private val optionsPromptService: OptionsPromptService,
     private val analyzers: List<Command<Analyzer.Report, AnalyzerArgs>>
-): Command<TimedCommand.Output<Analyzer.Report>, Unit> {
-    override fun execute(args: Unit): TimedCommand.Output<Analyzer.Report> {
+): Command<TimedCommand.Output<Analyzer.Report>?, Unit> {
+    override fun execute(args: Unit): TimedCommand.Output<Analyzer.Report>? {
         val accounts = bankAccountRepository.getAccountIds().map { UuidOption(it) }
+
+        if (accounts.isEmpty()) {
+            println("В базе нет счетов, нечего анализировать")
+            return null
+        }
 
         val selectedAccountId =
             optionsPromptService.promptOptions(options = accounts, prompt = "Выберите желаемый счет: ")
@@ -26,10 +31,10 @@ class AnalyticsService(
                 optionsPromptService.promptOptions(
                     options = analyzers,
                     prompt = "Выберите желаемый раздел аналитики: "
-                )
+                )!!
             )
 
-        val report = selectedAnalyzer.execute(AnalyzerArgs(selectedAccountId.uuid))
+        val report = selectedAnalyzer.execute(AnalyzerArgs(selectedAccountId!!.uuid))
 
         return report
     }
@@ -48,9 +53,11 @@ class AnalyticsService(
     ): MainPageSubmenu {
         override fun execute(args: Unit) {
             val report = analyticsService.execute(args)
-            println("Время выполнения: ${report.elapsed}")
-            println("Отчет:")
-            println(report.output)
+            if (report != null) {
+                println("Время выполнения: ${report.elapsed}")
+                println("Отчет:")
+                println(report.output)
+            }
         }
 
         override val title: String
