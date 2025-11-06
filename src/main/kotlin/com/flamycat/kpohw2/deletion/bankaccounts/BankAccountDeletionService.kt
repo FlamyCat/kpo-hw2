@@ -11,6 +11,10 @@ class BankAccountDeletionService(
 ) {
     @Suppress("DuplicatedCode")
     fun promptIdAndDelete() {
+        if (bankAccountRepository.accounts.isEmpty()) {
+            println("В банке не зарегистрировано счетов, нечего удалять")
+            return
+        }
         val accountId = promptUuid()
         val account = bankAccountRepository.accounts[accountId]
         if (account != null) {
