@@ -7,7 +7,7 @@ import java.util.*
 
 @Serializable
 data class BankAccount(
-    val details: BankAccountDetails,
+    var details: BankAccountDetails,
     @Contextual val id: UUID = UUID.randomUUID()
 ): HumanReadable {
     override fun format() = buildString {
