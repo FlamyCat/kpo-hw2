@@ -20,6 +20,11 @@ class OperationEditingService(
 ) {
 
     fun promptIdsAndEdit() {
+        if (operationsRepository.operations.isEmpty()) {
+            println("В банке нет счетов, нечего редактировать")
+            return
+        }
+
         val accountId = promptAccountId()
 
         val operationsForAccount = operationsRepository.operations[accountId]
