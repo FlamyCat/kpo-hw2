@@ -1,6 +1,6 @@
 package com.flamycat.kpohw2.analytics
 
-import java.util.UUID
+import java.util.*
 
 /**
  * Модуль анализа операций по счету.

@@ -103,8 +103,10 @@ class OperationEditingService(
                     input = readln().trim()
                 }
             } catch (_: NumberFormatException) {
-                print("Введённое значение не является числом. Попробуйте снова (или оставьте пустым, чтобы сохранить" +
-                        "прежнее значение: ")
+                print(
+                    "Введённое значение не является числом. Попробуйте снова (или оставьте пустым, чтобы сохранить" +
+                            "прежнее значение: "
+                )
                 input = readln().trim()
                 if (input.isEmpty()) {
                     return currentAmount
@@ -114,8 +116,10 @@ class OperationEditingService(
     }
 
     private fun promptNewDate(currentDate: LocalDate): LocalDate {
-        print("Введите новую дату " +
-                "(в формате YYYY-MM-DD, текущая: $currentDate. Оставьте пустой, если не хотите менять): ")
+        print(
+            "Введите новую дату " +
+                    "(в формате YYYY-MM-DD, текущая: $currentDate. Оставьте пустой, если не хотите менять): "
+        )
         var input = readln().trim()
         val format = LocalDate.Format {
             year()

@@ -6,7 +6,6 @@ import com.flamycat.kpohw2.model.operation.OperationDetails
 import com.flamycat.kpohw2.model.operation.OperationFactory
 import org.springframework.stereotype.Repository
 import java.util.*
-import kotlin.collections.forEach
 
 typealias OperationsTable = Map<UUID, List<Operation>>
 

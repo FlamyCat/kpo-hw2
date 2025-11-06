@@ -7,7 +7,7 @@ import com.flamycat.kpohw2.ui.MainPageSubmenu
 import com.flamycat.kpohw2.ui.Option
 import com.flamycat.kpohw2.ui.OptionsPromptService
 import org.springframework.stereotype.Service
-import java.util.UUID
+import java.util.*
 
 @Service
 class AnalyticsService(

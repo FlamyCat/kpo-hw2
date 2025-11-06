@@ -3,7 +3,6 @@ package com.flamycat.kpohw2.analytics.balance
 import com.flamycat.kpohw2.analytics.AnalyzerArgs
 import com.flamycat.kpohw2.commands.Command
 import org.springframework.stereotype.Service
-import java.util.UUID
 
 /**
  * Проанализировать баланс доходов и расходов.
@@ -11,7 +10,7 @@ import java.util.UUID
 @Service
 class AnalyzeBalanceCommand(
     private val balanceAnalyzerService: BalanceAnalyzerService
-) : Command<BalanceAnalyzerService.Report?, AnalyzerArgs> {
+): Command<BalanceAnalyzerService.Report?, AnalyzerArgs> {
     /**
      * Выполнить команду.
      * @param args аргументы для сервиса аналитики

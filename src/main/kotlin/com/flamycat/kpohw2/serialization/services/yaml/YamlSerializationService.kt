@@ -12,11 +12,13 @@ class YamlSerializationService(
     categoryRepository: CategoryRepository,
     operationsRepository: OperationsRepository
 ): SerializationService(bankAccountRepository, categoryRepository, operationsRepository) {
-    override fun serializeBankAccount(bankAccountTable: BankAccountTable): String = yaml.encodeToString(bankAccountTable)
+    override fun serializeBankAccount(bankAccountTable: BankAccountTable): String =
+        yaml.encodeToString(bankAccountTable)
 
     override fun serializeCategoryTable(categoryTable: CategoryTable): String = yaml.encodeToString(categoryTable)
 
-    override fun serializeOperationsTable(operationsTable: OperationsTable): String = yaml.encodeToString(operationsTable)
+    override fun serializeOperationsTable(operationsTable: OperationsTable): String =
+        yaml.encodeToString(operationsTable)
 
     override val title = "YAML"
 }

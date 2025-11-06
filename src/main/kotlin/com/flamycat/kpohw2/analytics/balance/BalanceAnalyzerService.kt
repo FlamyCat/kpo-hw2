@@ -4,7 +4,7 @@ import com.flamycat.kpohw2.analytics.Analyzer
 import com.flamycat.kpohw2.model.MoneyFlowDirection
 import com.flamycat.kpohw2.repositories.OperationsRepository
 import org.springframework.stereotype.Service
-import java.util.UUID
+import java.util.*
 
 @Service
 class BalanceAnalyzerService(

@@ -4,7 +4,7 @@ import com.flamycat.kpohw2.model.bankaccount.BankAccount
 import com.flamycat.kpohw2.model.bankaccount.BankAccountDetails
 import com.flamycat.kpohw2.model.bankaccount.BankAccountFactory
 import org.springframework.stereotype.Repository
-import java.util.UUID
+import java.util.*
 
 typealias BankAccountTable = Map<UUID, BankAccount>
 

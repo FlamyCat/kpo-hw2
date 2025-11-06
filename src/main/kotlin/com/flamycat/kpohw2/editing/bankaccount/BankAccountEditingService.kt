@@ -39,8 +39,10 @@ class BankAccountEditingService(
     }
 
     private fun promptNewName(currentName: String): String {
-        print("Введите новое название счёта " +
-                "(текущее: '$currentName'. Оставьте пустым, чтобы оставить прежнее значение): ")
+        print(
+            "Введите новое название счёта " +
+                    "(текущее: '$currentName'. Оставьте пустым, чтобы оставить прежнее значение): "
+        )
         var newName = readln().trim()
         if (newName.isEmpty()) {
             newName = currentName

@@ -37,6 +37,7 @@ class OperationDeletionService(
                     bankAccountRepository.updateBalance(accountId, -amount)
                     println("Баланс счёта $accountId уменьшен на $amount.")
                 }
+
                 MoneyFlowDirection.Expense -> {
                     bankAccountRepository.updateBalance(accountId, amount)
                     println("Баланс счёта $accountId увеличен на $amount.")

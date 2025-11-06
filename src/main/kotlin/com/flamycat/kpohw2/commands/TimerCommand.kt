@@ -5,7 +5,7 @@ import kotlin.time.measureTime
 
 class TimedCommand<out T, in Args, InnerCommand: Command<T, Args>>(
     val innerCommand: InnerCommand
-) : Command<TimedCommand.Output<T>, Args> {
+): Command<TimedCommand.Output<T>, Args> {
     data class Output<out T>(
         val output: T,
         val elapsed: Duration
@@ -13,10 +13,10 @@ class TimedCommand<out T, in Args, InnerCommand: Command<T, Args>>(
 
     override fun execute(args: Args): Output<T> {
         var commandOutput: T
-        val elapsed = measureTime { 
+        val elapsed = measureTime {
             commandOutput = innerCommand.execute(args)
         }
-        
+
         return Output(
             output = commandOutput,
             elapsed = elapsed

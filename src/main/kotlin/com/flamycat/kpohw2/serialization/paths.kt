@@ -7,10 +7,10 @@ abstract class SerializationPaths {
     val operationsTable: String = "operations.$suffix"
 }
 
-object JsonSerializationPaths : SerializationPaths() {
+object JsonSerializationPaths: SerializationPaths() {
     override val suffix: String = "json"
 }
 
-object YamlSerializationPaths : SerializationPaths() {
+object YamlSerializationPaths: SerializationPaths() {
     override val suffix: String = "yaml"
 }

@@ -4,7 +4,7 @@ import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.repositories.BankAccountRepository
 import com.flamycat.kpohw2.ui.promptUuid
 import org.springframework.stereotype.Service
-import java.util.UUID
+import java.util.*
 
 @Service
 class SpecificAccountPresentationService(private val bankAccountRepository: BankAccountRepository) {
