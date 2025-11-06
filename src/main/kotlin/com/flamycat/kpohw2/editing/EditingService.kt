@@ -16,6 +16,7 @@ class EditingService(
 
     interface Submenu: Command<Unit, Unit>
 
+    @Service
     class ExecuteCommand(
         private val service: EditingService
     ): Command<Unit, Unit>, MainPageSubmenu {

@@ -16,6 +16,7 @@ class DeletionService(
 
     interface Submenu: Command<Unit, Unit>
 
+    @Service
     class ExecuteCommand(
         private val service: DeletionService
     ): Command<Unit, Unit>, MainPageSubmenu {

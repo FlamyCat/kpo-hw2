@@ -16,6 +16,7 @@ class CreationService(
 
     interface Submenu: Command<Unit, Unit>
 
+    @Service
     class ExecuteCommand(
         private val service: CreationService
     ): Command<Unit, Unit>, MainPageSubmenu {

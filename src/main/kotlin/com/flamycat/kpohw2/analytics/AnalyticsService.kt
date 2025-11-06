@@ -42,6 +42,7 @@ class AnalyticsService(
             get() = uuid.toString()
     }
 
+    @Service
     class ExecuteCommand(
         private var analyticsService: AnalyticsService
     ): MainPageSubmenu {
