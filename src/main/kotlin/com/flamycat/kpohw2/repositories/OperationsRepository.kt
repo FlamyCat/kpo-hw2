@@ -30,9 +30,17 @@ class OperationsRepository(
         get() = _operations
 
     fun addOperation(operationDetails: OperationDetails) {
+        val account = bankAccountRepository.accounts[operationDetails.bankAccountId] ?: return
+
         val operation = operationFactory.create(operationDetails)
 
         val operationsForCurrentAccount = _operations.getOrPut(operationDetails.bankAccountId, ::mutableListOf)
+        operationsForCurrentAccount.add(operation)
+
+        account.details.balance += when (operationDetails.type) {
+            MoneyFlowDirection.Income -> operationDetails.amount
+            MoneyFlowDirection.Expense -> -operationDetails.amount
+        }
     }
 
     fun getOperationsForAccount(accountId: UUID): List<Operation>? = _operations[accountId]
