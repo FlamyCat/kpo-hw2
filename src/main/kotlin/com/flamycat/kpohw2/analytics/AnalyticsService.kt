@@ -56,7 +56,7 @@ class AnalyticsService(
             if (report != null) {
                 println("Время выполнения: ${report.elapsed}")
                 println("Отчет:")
-                println(report.output)
+                println(report.output.humanReadableDescription)
             }
         }
 

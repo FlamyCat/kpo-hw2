@@ -19,7 +19,7 @@ class ExpensesAnalyzerService(
     @Suppress("DuplicatedCode")
     override fun analyze(accountId: UUID): Report? {
         val expenseOperations = operationsRepository.getOperationsForAccount(accountId)
-            ?.filter { it.details.type == MoneyFlowDirection.Expense } ?: return null
+            ?.filter { it.details.type == MoneyFlowDirection.Expense } ?: listOf()
 
         val totalExpenses = expenseOperations.sumOf { it.details.amount }
         val expensesByCategories = expenseOperations.groupBy { operation ->

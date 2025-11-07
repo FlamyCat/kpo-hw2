@@ -12,7 +12,7 @@ class BalanceAnalyzerService(
 ): Analyzer<BalanceAnalyzerService.Report> {
     override fun analyze(accountId: UUID): Report? {
         val operationsForAccountGrouped =
-            operationsRepository.getOperationsForAccount(accountId)?.groupBy { it.details.type } ?: return null
+            operationsRepository.getOperationsForAccount(accountId)?.groupBy { it.details.type } ?: mapOf()
 
         val totalIncome = operationsForAccountGrouped[MoneyFlowDirection.Income]?.sumOf { it.details.amount } ?: 0.0
         val totalExpenses = operationsForAccountGrouped[MoneyFlowDirection.Expense]?.sumOf { it.details.amount } ?: 0.0

@@ -16,7 +16,7 @@ class IncomeAnalyzerService(
     @Suppress("DuplicatedCode")
     override fun analyze(accountId: UUID): Report? {
         val incomeOperations = operationsRepository.getOperationsForAccount(accountId)
-            ?.filter { it.details.type == MoneyFlowDirection.Income } ?: return null
+            ?.filter { it.details.type == MoneyFlowDirection.Income } ?: listOf()
 
         val totalIncome = incomeOperations.sumOf { it.details.amount }
         val incomeByCategories = incomeOperations.groupBy { operation ->
