@@ -22,6 +22,11 @@ class OperationCreationService(
 ) {
 
     fun promptDetailsAndCreate() {
+        if (categoryRepository.categories.isEmpty()) {
+            println("Сначала добавьте хотя бы одну категорию.")
+            return
+        }
+
         val accountId = promptAccountId()
         if (!bankAccountRepository.accounts.containsKey(accountId)) {
             println("Ошибка: Счёт с ID $accountId не найден.")
