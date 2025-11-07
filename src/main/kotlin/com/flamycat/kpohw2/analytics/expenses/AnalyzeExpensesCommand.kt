@@ -1,0 +1,22 @@
+package com.flamycat.kpohw2.analytics.expenses
+
+import com.flamycat.kpohw2.analytics.AnalyzerArgs
+import com.flamycat.kpohw2.commands.Command
+import org.springframework.stereotype.Service
+
+/**
+ * Проанализировать расходы.
+ */
+@Service
+class AnalyzeExpensesCommand(
+    private val expensesAnalyzerService: ExpensesAnalyzerService
+): Command<ExpensesAnalyzerService.Report?, AnalyzerArgs> {
+    /**
+     * Выполнить команду.
+     * @param args аргументы для сервиса аналитики
+     */
+    override fun execute(args: AnalyzerArgs) = expensesAnalyzerService.analyze(args.accountId)
+
+    override val title: String
+        get() = "Расходы (общие и по категориям)"
+}
