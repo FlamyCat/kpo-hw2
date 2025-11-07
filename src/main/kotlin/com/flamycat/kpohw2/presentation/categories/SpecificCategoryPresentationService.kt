@@ -22,6 +22,7 @@ class SpecificCategoryPresentationService(private val categoryRepository: Catego
         displayCategoryDetails(promptUuid())
     }
 
+    @Service
     class ExecutePromptAndShowCommand(
         private val service: SpecificCategoryPresentationService
     ): Command<Unit, Unit>, CategoriesPresentationService.Submenu {
