@@ -32,10 +32,14 @@ abstract class DeserializationService(
             ?.let(operationsRepository::load)
     }
 
-    fun readSerializedTable(path: String): String? = try {
-        Files.readString(Paths.get(path))
-    } catch (_: NoSuchFileException) {
-        println("Искомый файл не найден")
-        null
+    fun readSerializedTable(path: String): String? {
+        val fullPath = Paths.get(path)
+
+        return try {
+            Files.readString(fullPath)
+        } catch (_: NoSuchFileException) {
+            println("Искомый файл (${fullPath.toAbsolutePath()}) не найден")
+            null
+        }
     }
 }

@@ -14,9 +14,9 @@ abstract class SerializationPaths: HumanReadable {
 
     override fun format(): String {
         return buildString {
-            appendLine("Таблица счетов: ${Paths.get(bankAccountTable)}")
-            appendLine("Таблица категорий: ${Paths.get(categoryTable)}")
-            appendLine("Таблица операций: ${Paths.get(operationsTable)}")
+            appendLine("Таблица счетов: ${Paths.get(bankAccountTable).toAbsolutePath()}")
+            appendLine("Таблица категорий: ${Paths.get(categoryTable).toAbsolutePath()}")
+            appendLine("Таблица операций: ${Paths.get(operationsTable).toAbsolutePath()}")
         }
     }
 }
