@@ -11,9 +11,14 @@ class ExpenseOperationsPresentationService(
 ) {
     fun displayExpenseOperationsForAccount(accountId: UUID) {
         val operations = operationsRepository.getOperationsForAccount(accountId) ?: emptyList()
-        println("Расходы по счёту $accountId:")
-        operations.filter { it.details.type == MoneyFlowDirection.Expense }.forEach { operation ->
-            println(operation.format())
+        val expenses = operations.filter { it.details.type == MoneyFlowDirection.Expense }
+        if (expenses.isNotEmpty()) {
+            println("Расходы по счёту $accountId:")
+            expenses.forEach { operation ->
+                println(operation.format())
+            }
+        } else {
+            println("По счету нет расходов")
         }
     }
 

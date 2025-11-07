@@ -11,9 +11,14 @@ class IncomeOperationsPresentationService(
 ) {
     fun displayIncomeOperationsForAccount(accountId: UUID) {
         val operations = operationsRepository.getOperationsForAccount(accountId) ?: emptyList()
-        println("Доходы по счёту $accountId:")
-        operations.filter { it.details.type == MoneyFlowDirection.Income }.forEach { operation ->
-            println(operation.format())
+        val profits = operations.filter { it.details.type == MoneyFlowDirection.Income }
+        if (profits.isNotEmpty()) {
+            println("Доходы по счёту $accountId:")
+            profits.forEach { operation ->
+                println(operation.format())
+            }
+        } else {
+            println("По счету нет доходов")
         }
     }
 
