@@ -32,6 +32,7 @@ class AccountOperationPresentationService(
      */
     interface Submenu: Command<Unit, UUID>
 
+    @Service
     class ExecuteCommand(
         private val service: AccountOperationPresentationService
     ): OperationsPresentationService.Submenu {

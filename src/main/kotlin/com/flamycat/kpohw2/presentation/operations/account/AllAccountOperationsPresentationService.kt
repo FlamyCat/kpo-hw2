@@ -16,6 +16,7 @@ class AllAccountOperationsPresentationService(
         }
     }
 
+    @Service
     class ExecuteCommand(
         private val service: AllAccountOperationsPresentationService
     ): AccountOperationPresentationService.Submenu {
