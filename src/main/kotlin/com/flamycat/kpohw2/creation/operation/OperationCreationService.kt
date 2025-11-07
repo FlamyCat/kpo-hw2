@@ -7,7 +7,7 @@ import com.flamycat.kpohw2.repositories.BankAccountRepository
 import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.repositories.OperationsRepository
 import com.flamycat.kpohw2.ui.OptionsPromptService
-import com.flamycat.kpohw2.ui.promptUuid
+import com.flamycat.kpohw2.ui.UuidOptionsPromptService
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format.char
 import org.springframework.stereotype.Service
@@ -18,12 +18,18 @@ class OperationCreationService(
     private val operationsRepository: OperationsRepository,
     private val bankAccountRepository: BankAccountRepository,
     private val categoryRepository: CategoryRepository,
-    private val optionsPromptService: OptionsPromptService
+    private val optionsPromptService: OptionsPromptService,
+    private val uuidOptionsPromptService: UuidOptionsPromptService
 ) {
 
     fun promptDetailsAndCreate() {
         if (categoryRepository.categories.isEmpty()) {
             println("Сначала добавьте хотя бы одну категорию.")
+            return
+        }
+
+        if (bankAccountRepository.accounts.isEmpty()) {
+            println("Откройте хотя бы один счет для создания категории.")
             return
         }
 
@@ -57,8 +63,10 @@ class OperationCreationService(
     }
 
     private fun promptAccountId(): UUID {
-        print("Введите ID счёта, к которому привязать операцию (UUID): ")
-        return promptUuid()
+        return uuidOptionsPromptService.promptOptions(
+            options = bankAccountRepository.accounts.keys.toList(),
+            prompt = "Выберите аккаунт, с которым хотите связать операцию:",
+        )!!
     }
 
     private fun promptType(): MoneyFlowDirection {
@@ -114,8 +122,10 @@ class OperationCreationService(
     }
 
     private fun promptCategoryId(): UUID {
-        print("Введите ID категории для операции (UUID): ")
-        return promptUuid()
+        return uuidOptionsPromptService.promptOptions(
+            options = categoryRepository.categories.keys.toList(),
+            prompt = "Выберите категорию операции:",
+        )!!
     }
 
     @Service
