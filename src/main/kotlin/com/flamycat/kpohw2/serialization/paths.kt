@@ -5,9 +5,12 @@ import java.nio.file.Paths
 
 abstract class SerializationPaths: HumanReadable {
     abstract val suffix: String
-    val bankAccountTable = "bank_accounts.$suffix"
-    val categoryTable: String = "categories.$suffix"
-    val operationsTable: String = "operations.$suffix"
+    val bankAccountTable: String
+        get() = "bank_accounts.$suffix"
+    val categoryTable: String
+        get() = "categories.$suffix"
+    val operationsTable: String
+        get() = "operations.$suffix"
 
     override fun format(): String {
         return buildString {
@@ -19,9 +22,9 @@ abstract class SerializationPaths: HumanReadable {
 }
 
 object JsonSerializationPaths: SerializationPaths() {
-    override val suffix: String = "json"
+    override val suffix = "json"
 }
 
 object YamlSerializationPaths: SerializationPaths() {
-    override val suffix: String = "yaml"
+    override val suffix = "yaml"
 }
