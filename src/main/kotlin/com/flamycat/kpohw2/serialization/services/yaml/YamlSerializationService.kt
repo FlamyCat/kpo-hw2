@@ -1,6 +1,8 @@
 package com.flamycat.kpohw2.serialization.services.yaml
 
 import com.flamycat.kpohw2.repositories.*
+import com.flamycat.kpohw2.serialization.SerializationPaths
+import com.flamycat.kpohw2.serialization.services.ExportService
 import com.flamycat.kpohw2.serialization.services.SerializationService
 import com.flamycat.kpohw2.serialization.yaml
 import kotlinx.serialization.encodeToString
@@ -20,5 +22,14 @@ class YamlSerializationService(
     override fun serializeOperationsTable(operationsTable: OperationsTable): String =
         yaml.encodeToString(operationsTable)
 
-    override val title = "YAML"
+    @Service
+    class ExecuteCommand(
+        private val yamlSerializationService: YamlSerializationService
+    ): ExportService.Submenu {
+        override fun execute(args: SerializationPaths) {
+            yamlSerializationService.serialize(args)
+        }
+
+        override val title = "YAML"
+    }
 }

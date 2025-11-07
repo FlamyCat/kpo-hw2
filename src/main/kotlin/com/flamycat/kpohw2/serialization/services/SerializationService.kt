@@ -1,6 +1,5 @@
 package com.flamycat.kpohw2.serialization.services
 
-import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.repositories.*
 import com.flamycat.kpohw2.serialization.SerializationPaths
 import org.springframework.stereotype.Service
@@ -13,12 +12,12 @@ abstract class SerializationService(
     protected val bankAccountRepository: BankAccountRepository,
     protected val categoryRepository: CategoryRepository,
     protected val operationsRepository: OperationsRepository
-): Command<Unit, SerializationPaths> {
+) {
     abstract fun serializeBankAccount(bankAccountTable: BankAccountTable): String
     abstract fun serializeCategoryTable(categoryTable: CategoryTable): String
     abstract fun serializeOperationsTable(operationsTable: OperationsTable): String
 
-    override fun execute(args: SerializationPaths) {
+    fun serialize(args: SerializationPaths) {
         writeToFile(args.bankAccountTable, serializeBankAccount(bankAccountRepository.accounts))
         writeToFile(args.categoryTable, serializeCategoryTable(categoryRepository.categories))
         writeToFile(args.operationsTable, serializeOperationsTable(operationsRepository.operations))

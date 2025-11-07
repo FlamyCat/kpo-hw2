@@ -1,6 +1,5 @@
 package com.flamycat.kpohw2.serialization.services
 
-import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.repositories.*
 import com.flamycat.kpohw2.serialization.SerializationPaths
 import org.springframework.stereotype.Service
@@ -13,21 +12,21 @@ abstract class DeserializationService(
     protected val bankAccountRepository: BankAccountRepository,
     protected val categoryRepository: CategoryRepository,
     protected val operationsRepository: OperationsRepository
-): Command<Unit, SerializationPaths> {
+) {
     abstract fun deserializeBankAccountTable(serialized: String): BankAccountTable
     abstract fun deserializeCategoryTable(serialized: String): CategoryTable
     abstract fun deserializeOperationsTable(serialized: String): OperationsTable
 
-    override fun execute(args: SerializationPaths) {
-        readSerializedTable(args.bankAccountTable)
+    fun deserialize(paths: SerializationPaths) {
+        readSerializedTable(paths.bankAccountTable)
             ?.let(::deserializeBankAccountTable)
             ?.let(bankAccountRepository::load)
 
-        readSerializedTable(args.categoryTable)
+        readSerializedTable(paths.categoryTable)
             ?.let(::deserializeCategoryTable)
             ?.let(categoryRepository::load)
 
-        readSerializedTable(args.operationsTable)
+        readSerializedTable(paths.operationsTable)
             ?.let(::deserializeOperationsTable)
             ?.let(operationsRepository::load)
     }

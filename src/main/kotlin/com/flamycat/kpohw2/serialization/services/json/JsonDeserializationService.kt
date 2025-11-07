@@ -1,8 +1,10 @@
 package com.flamycat.kpohw2.serialization.services.json
 
 import com.flamycat.kpohw2.repositories.*
+import com.flamycat.kpohw2.serialization.SerializationPaths
 import com.flamycat.kpohw2.serialization.json
 import com.flamycat.kpohw2.serialization.services.DeserializationService
+import com.flamycat.kpohw2.serialization.services.ImportService
 import org.springframework.stereotype.Service
 
 @Service
@@ -17,5 +19,14 @@ class JsonDeserializationService(
 
     override fun deserializeOperationsTable(serialized: String): OperationsTable = json.decodeFromString(serialized)
 
-    override val title: String = "JSON"
+    @Service
+    class ExecuteCommand(
+        private val jsonDeserializationService: JsonDeserializationService
+    ): ImportService.Submenu {
+        override fun execute(args: SerializationPaths) {
+            jsonDeserializationService.deserialize(args)
+        }
+
+        override val title = "JSON"
+    }
 }

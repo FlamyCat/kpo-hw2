@@ -1,7 +1,9 @@
 package com.flamycat.kpohw2.serialization.services
 
+import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.commands.TimedCommand
 import com.flamycat.kpohw2.serialization.JsonSerializationPaths
+import com.flamycat.kpohw2.serialization.SerializationPaths
 import com.flamycat.kpohw2.serialization.YamlSerializationPaths
 import com.flamycat.kpohw2.serialization.services.json.JsonDeserializationService
 import com.flamycat.kpohw2.ui.MainPageSubmenu
@@ -11,19 +13,19 @@ import java.io.IOException
 
 @Service
 class ImportService(
-    private val deserializationServices: List<DeserializationService>,
+    private val submenus: List<Submenu>,
     private val optionsPromptService: OptionsPromptService
 ) {
     fun execute() {
         val selectedFormat =
             TimedCommand(
                 optionsPromptService.promptOptions(
-                    options = deserializationServices,
+                    options = submenus,
                     prompt = "Выберите формат данных:"
                 )!!
             )
 
-        val paths = if (selectedFormat.innerCommand is JsonDeserializationService) {
+        val paths = if (selectedFormat.innerCommand is JsonDeserializationService.ExecuteCommand) {
             JsonSerializationPaths
         } else {
             YamlSerializationPaths
@@ -35,6 +37,8 @@ class ImportService(
             println("Не удалось выполнить импорт: $e")
         }
     }
+
+    interface Submenu: Command<Unit, SerializationPaths>
 
     @Service
     class ExecuteCommand(
