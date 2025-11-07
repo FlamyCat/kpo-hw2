@@ -11,7 +11,7 @@ class OptionsPromptService {
      * Запросить выбор одной из опций.
      * @param [options] опции, которые нужно представить пользователю
      * @param [prompt] (опциональный) сообщение, которое нужно вывести перед списком опций
-     * @return Выбранная опция
+     * @return Выбранная опция или null, если список опций пустой
      */
     fun <OptionType: Option> promptOptions(
         options: List<OptionType>, prompt: String? = null
