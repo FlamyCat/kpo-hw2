@@ -22,6 +22,7 @@ class SpecificAccountPresentationService(private val bankAccountRepository: Bank
         displayAccountDetails(promptUuid())
     }
 
+    @Service
     class ExecutePromptAndShowCommand(
         private val service: SpecificAccountPresentationService
     ): Command<Unit, Unit>, BankAccountPresentationService.Submenu {

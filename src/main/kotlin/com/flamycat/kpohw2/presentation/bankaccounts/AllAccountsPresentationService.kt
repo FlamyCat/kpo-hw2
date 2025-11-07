@@ -13,6 +13,7 @@ class AllAccountsPresentationService(private val bankAccountRepository: BankAcco
         }
     }
 
+    @Service
     class ExecuteCommand(
         private val allAccountsPresentationService: AllAccountsPresentationService
     ): Command<Unit, Unit>, BankAccountPresentationService.Submenu {
