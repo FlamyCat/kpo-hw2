@@ -1,10 +1,10 @@
 package com.flamycat.kpohw2.serialization.services
 
-import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.commands.TimedCommand
 import com.flamycat.kpohw2.serialization.JsonSerializationPaths
 import com.flamycat.kpohw2.serialization.YamlSerializationPaths
 import com.flamycat.kpohw2.serialization.services.json.JsonDeserializationService
+import com.flamycat.kpohw2.ui.MainPageSubmenu
 import com.flamycat.kpohw2.ui.OptionsPromptService
 import org.springframework.stereotype.Service
 import java.io.IOException
@@ -13,8 +13,8 @@ import java.io.IOException
 class ImportService(
     private val deserializationServices: List<DeserializationService>,
     private val optionsPromptService: OptionsPromptService
-): Command<Unit, Unit> {
-    override fun execute(args: Unit) {
+) {
+    fun execute() {
         val selectedFormat =
             TimedCommand(
                 optionsPromptService.promptOptions(
@@ -36,5 +36,14 @@ class ImportService(
         }
     }
 
-    override val title = "Импорт данных"
+    @Service
+    class ExecuteCommand(
+        private val importService: ImportService
+    ): MainPageSubmenu {
+        override fun execute(args: Unit) {
+            importService.execute()
+        }
+
+        override val title = "Импортировать данные"
+    }
 }
