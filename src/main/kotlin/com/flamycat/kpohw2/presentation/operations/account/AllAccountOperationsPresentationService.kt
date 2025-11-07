@@ -10,9 +10,13 @@ class AllAccountOperationsPresentationService(
 ) {
     fun displayAllOperationsForAccount(accountId: UUID) {
         val operations = operationsRepository.getOperationsForAccount(accountId) ?: emptyList()
-        println("Все операции по счёту $accountId:")
-        operations.forEach { operation ->
-            println(operation.format())
+        if (operations.isNotEmpty()) {
+            println("Все операции по счёту $accountId:")
+            operations.forEach { operation ->
+                println(operation.format())
+            }
+        } else {
+            println("По счету не было операций")
         }
     }
 
