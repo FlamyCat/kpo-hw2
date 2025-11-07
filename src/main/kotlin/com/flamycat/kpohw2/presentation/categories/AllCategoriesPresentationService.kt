@@ -1,6 +1,5 @@
 package com.flamycat.kpohw2.presentation.categories
 
-import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.repositories.CategoryRepository
 import org.springframework.stereotype.Service
 
@@ -8,8 +7,13 @@ import org.springframework.stereotype.Service
 class AllCategoriesPresentationService(private val categoryRepository: CategoryRepository) {
     fun displayAllCategories() {
         println("Список всех категорий:")
-        categoryRepository.categories.values.forEach {
-            println(it.format())
+        val categories = categoryRepository.categories.values
+        if (categories.isNotEmpty()) {
+            categories.forEach {
+                println(it.format())
+            }
+        } else {
+            println("Список категорий пуст")
         }
     }
 
