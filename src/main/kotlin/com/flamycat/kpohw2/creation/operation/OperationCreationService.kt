@@ -28,7 +28,6 @@ class OperationCreationService(
             return
         }
 
-        val type = promptType()
         val amount = promptAmount()
         val date = promptDate()
         val description = promptDescription()
@@ -37,6 +36,7 @@ class OperationCreationService(
             println("Ошибка: Категория с ID $categoryId не найдена.")
             return
         }
+        val type = categoryRepository.categories[categoryId]!!.details.type
 
         val details = OperationDetails(
             type = type,
