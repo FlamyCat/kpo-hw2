@@ -34,10 +34,10 @@ class ExportService(
         }
 
         println(
-            """
-            Данные были успешно сохранены по следующим путям:
-            ${paths.format()}
-            """.trimIndent()
+            buildString {
+                appendLine("Данные были успешно сохранены по следующим путям:")
+                appendLine(paths.format())
+            }
         )
     }
 
