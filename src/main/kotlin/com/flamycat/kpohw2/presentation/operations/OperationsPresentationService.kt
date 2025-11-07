@@ -1,6 +1,7 @@
 package com.flamycat.kpohw2.presentation.operations
 
 import com.flamycat.kpohw2.commands.Command
+import com.flamycat.kpohw2.presentation.PresentationService
 import com.flamycat.kpohw2.ui.OptionsPromptService
 import org.springframework.stereotype.Service
 
@@ -18,9 +19,10 @@ class OperationsPresentationService(
      */
     interface Submenu: Command<Unit, Unit>
 
+    @Service
     class ExecuteCommand(
         private val service: OperationsPresentationService
-    ): Command<Unit, Unit> {
+    ): Command<Unit, Unit>, PresentationService.Submenu {
         override fun execute(args: Unit) {
             service.promptAndExecuteNextAction()
         }
