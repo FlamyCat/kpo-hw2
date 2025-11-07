@@ -4,6 +4,7 @@ import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.repositories.*
 import com.flamycat.kpohw2.serialization.SerializationPaths
 import org.springframework.stereotype.Service
+import java.io.FileNotFoundException
 import java.nio.file.Files
 import java.nio.file.Paths
 
@@ -19,17 +20,22 @@ abstract class DeserializationService(
 
     override fun execute(args: SerializationPaths) {
         readSerializedTable(args.bankAccountTable)
-            .let(::deserializeBankAccountTable)
-            .let(bankAccountRepository::load)
+            ?.let(::deserializeBankAccountTable)
+            ?.let(bankAccountRepository::load)
 
         readSerializedTable(args.categoryTable)
-            .let(::deserializeCategoryTable)
-            .let(categoryRepository::load)
+            ?.let(::deserializeCategoryTable)
+            ?.let(categoryRepository::load)
 
         readSerializedTable(args.operationsTable)
-            .let(::deserializeOperationsTable)
-            .let(operationsRepository::load)
+            ?.let(::deserializeOperationsTable)
+            ?.let(operationsRepository::load)
     }
 
-    fun readSerializedTable(path: String): String = Files.readString(Paths.get(path))
+    fun readSerializedTable(path: String): String? = try {
+        Files.readString(Paths.get(path))
+    } catch (_: NoSuchFileException) {
+        println("Искомый файл не найден")
+        null
+    }
 }
