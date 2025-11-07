@@ -19,6 +19,7 @@ class SpecificAccountPresentationService(private val bankAccountRepository: Bank
     }
 
     fun promptIdAndShow() {
+        print("Введите ID интересующего Вас счета: ")
         displayAccountDetails(promptUuid())
     }
 
