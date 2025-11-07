@@ -7,9 +7,14 @@ import org.springframework.stereotype.Service
 @Service
 class AllAccountsPresentationService(private val bankAccountRepository: BankAccountRepository) {
     fun displayAllAccounts() {
-        println("Список всех счетов в банке:")
-        bankAccountRepository.accounts.values.forEach {
-            println(it.format())
+        val accounts = bankAccountRepository.accounts.values
+        if (accounts.isNotEmpty()) {
+            println("Список всех счетов в банке:")
+            accounts.forEach {
+                println(it.format())
+            }
+        } else {
+            println("В банке нет счетов")
         }
     }
 
