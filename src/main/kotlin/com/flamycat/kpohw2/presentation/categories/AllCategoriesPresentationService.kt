@@ -16,7 +16,7 @@ class AllCategoriesPresentationService(private val categoryRepository: CategoryR
     @Service
     class ExecuteCommand(
         private val service: AllCategoriesPresentationService
-    ): Command<Unit, Unit>, CategoriesPresentationService.Submenu {
+    ): CategoriesPresentationService.Submenu {
         override fun execute(args: Unit) {
             service.displayAllCategories()
         }

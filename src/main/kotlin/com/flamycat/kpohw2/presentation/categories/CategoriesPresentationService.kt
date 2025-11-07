@@ -22,7 +22,7 @@ class CategoriesPresentationService(
     @Service
     class ExecuteCommand(
         private val service: CategoriesPresentationService
-    ): Command<Unit, Unit>, PresentationService.Submenu {
+    ): PresentationService.Submenu {
         override fun execute(args: Unit) {
             service.promptAndExecuteNextAction()
         }

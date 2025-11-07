@@ -25,7 +25,7 @@ class SpecificAccountPresentationService(private val bankAccountRepository: Bank
     @Service
     class ExecutePromptAndShowCommand(
         private val service: SpecificAccountPresentationService
-    ): Command<Unit, Unit>, BankAccountPresentationService.Submenu {
+    ): BankAccountPresentationService.Submenu {
         override fun execute(args: Unit) {
             service.promptIdAndShow()
         }

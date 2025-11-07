@@ -22,7 +22,7 @@ class BankAccountPresentationService(
     @Service
     class ExecuteCommand(
         private val service: BankAccountPresentationService
-    ): Command<Unit, Unit>, PresentationService.Submenu {
+    ): PresentationService.Submenu {
         override fun execute(args: Unit) {
             service.promptAndExecuteNextAction()
         }

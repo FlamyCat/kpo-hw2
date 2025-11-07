@@ -25,7 +25,7 @@ class SpecificCategoryPresentationService(private val categoryRepository: Catego
     @Service
     class ExecutePromptAndShowCommand(
         private val service: SpecificCategoryPresentationService
-    ): Command<Unit, Unit>, CategoriesPresentationService.Submenu {
+    ): CategoriesPresentationService.Submenu {
         override fun execute(args: Unit) {
             service.promptIdAndShow()
         }
