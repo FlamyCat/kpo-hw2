@@ -1,12 +1,15 @@
 package com.flamycat.kpohw2.presentation.bankaccounts
 
 import com.flamycat.kpohw2.repositories.BankAccountRepository
-import com.flamycat.kpohw2.ui.promptUuid
+import com.flamycat.kpohw2.ui.UuidOptionsPromptService
 import org.springframework.stereotype.Service
 import java.util.*
 
 @Service
-class SpecificAccountPresentationService(private val bankAccountRepository: BankAccountRepository) {
+class SpecificAccountPresentationService(
+    private val bankAccountRepository: BankAccountRepository,
+    private val uuidOptionsPromptService: UuidOptionsPromptService
+) {
     fun displayAccountDetails(accountId: UUID) {
         val accountDetails = bankAccountRepository.accounts[accountId]?.details ?: run {
             println("Аккаунт с таким ID не найден")
@@ -18,8 +21,12 @@ class SpecificAccountPresentationService(private val bankAccountRepository: Bank
     }
 
     fun promptIdAndShow() {
-        print("Введите ID интересующего Вас счета: ")
-        displayAccountDetails(promptUuid())
+        displayAccountDetails(
+            uuidOptionsPromptService.promptOptions(
+                options = bankAccountRepository.accounts.keys.toList(),
+                prompt = "Выберите интересующий Вас счет:"
+            )!!
+        )
     }
 
     @Service

@@ -2,32 +2,41 @@ package com.flamycat.kpohw2.deletion.operation
 
 import com.flamycat.kpohw2.deletion.DeletionService
 import com.flamycat.kpohw2.model.MoneyFlowDirection
+import com.flamycat.kpohw2.model.operation.Operation
 import com.flamycat.kpohw2.repositories.BankAccountRepository
 import com.flamycat.kpohw2.repositories.OperationsRepository
-import com.flamycat.kpohw2.ui.promptUuid
+import com.flamycat.kpohw2.ui.UuidOptionsPromptService
 import org.springframework.stereotype.Service
 
 @Service
 class OperationDeletionService(
     private val operationsRepository: OperationsRepository,
-    private val bankAccountRepository: BankAccountRepository
+    private val bankAccountRepository: BankAccountRepository,
+    private val uuidOptionsPromptService: UuidOptionsPromptService
 ) {
     fun promptIdsAndDelete() {
         if (operationsRepository.operations.isEmpty()) {
-            println("В банке не зарегистрирован ни один счет, нет операций для удаления")
+            println("Нет операций для удаления")
             return
         }
 
-        print("Введите ID интересующего Вас счета: ")
-        val accountId = promptUuid()
+        val accountId = uuidOptionsPromptService.promptOptions(
+            options = bankAccountRepository.accounts.keys.toList(),
+            prompt = "Введите ID интересующего Вас счета:",
+            emptyListMessage = "Не найдено ни одного счета в банке."
+        ) ?: return
+
         val operations = operationsRepository.getOperationsForAccount(accountId)
         if (operations.isNullOrEmpty()) {
             println("Операции по счёту с ID $accountId не найдены.")
             return
         }
 
-        print("Введите ID интересующей Вас операции: ")
-        val operationId = promptUuid()
+        val operationId = uuidOptionsPromptService.promptOptions(
+            options = operations.map(Operation::id),
+            prompt = "Введите ID интересующей Вас операции:",
+        )!!
+
         val operation = operations.find { it.id == operationId }
         if (operation == null) {
             println("Операция с ID $operationId на счёте $accountId не найдена.")

@@ -2,11 +2,13 @@ package com.flamycat.kpohw2.editing.operation
 
 import com.flamycat.kpohw2.editing.EditingService
 import com.flamycat.kpohw2.model.MoneyFlowDirection
+import com.flamycat.kpohw2.model.operation.Operation
 import com.flamycat.kpohw2.model.operation.OperationDetails
+import com.flamycat.kpohw2.repositories.BankAccountRepository
 import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.repositories.OperationsRepository
 import com.flamycat.kpohw2.ui.OptionsPromptService
-import com.flamycat.kpohw2.ui.promptUuid
+import com.flamycat.kpohw2.ui.UuidOptionsPromptService
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format.char
 import org.springframework.stereotype.Service
@@ -16,7 +18,9 @@ import java.util.*
 class OperationEditingService(
     private val operationsRepository: OperationsRepository,
     private val categoryRepository: CategoryRepository,
-    private val optionsPromptService: OptionsPromptService
+    private val optionsPromptService: OptionsPromptService,
+    private val uuidOptionsPromptService: UuidOptionsPromptService,
+    private val bankAccountRepository: BankAccountRepository
 ) {
 
     fun promptIdsAndEdit() {
@@ -33,7 +37,7 @@ class OperationEditingService(
             return
         }
 
-        val operationId = promptOperationId()
+        val operationId = promptOperationId(accountId)
         val operation = operationsForAccount.find { it.id == operationId }
         if (operation == null) {
             println("Ошибка: Операция с ID $operationId на счёте $accountId не найдена.")
@@ -70,13 +74,17 @@ class OperationEditingService(
     }
 
     private fun promptAccountId(): UUID {
-        print("Введите ID счёта, на котором находится операция (UUID): ")
-        return promptUuid()
+        return uuidOptionsPromptService.promptOptions(
+            options = bankAccountRepository.accounts.keys.toList(),
+            prompt = "Выберите счет, на котором находится операция:"
+        )!!
     }
 
-    private fun promptOperationId(): UUID {
-        print("Введите ID операции, которую нужно отредактировать (UUID): ")
-        return promptUuid()
+    private fun promptOperationId(accountId: UUID): UUID {
+        return uuidOptionsPromptService.promptOptions(
+            options = operationsRepository.operations[accountId]!!.map(Operation::id),
+            prompt = "Выберите нужную операцию:"
+        )!!
     }
 
     private fun promptNewType(currentType: MoneyFlowDirection): MoneyFlowDirection {

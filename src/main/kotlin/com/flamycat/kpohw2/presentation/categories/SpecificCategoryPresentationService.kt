@@ -1,12 +1,15 @@
 package com.flamycat.kpohw2.presentation.categories
 
 import com.flamycat.kpohw2.repositories.CategoryRepository
-import com.flamycat.kpohw2.ui.promptUuid
+import com.flamycat.kpohw2.ui.UuidOptionsPromptService
 import org.springframework.stereotype.Service
 import java.util.*
 
 @Service
-class SpecificCategoryPresentationService(private val categoryRepository: CategoryRepository) {
+class SpecificCategoryPresentationService(
+    private val categoryRepository: CategoryRepository,
+    private val uuidOptionsPromptService: UuidOptionsPromptService
+) {
     fun displayCategoryDetails(categoryId: UUID) {
         val categoryDetails = categoryRepository.categories[categoryId]?.details ?: run {
             println("Категория с таким ID не найдена")
@@ -18,8 +21,12 @@ class SpecificCategoryPresentationService(private val categoryRepository: Catego
     }
 
     fun promptIdAndShow() {
-        print("Введите ID интересующей Вас категории: ")
-        displayCategoryDetails(promptUuid())
+        displayCategoryDetails(
+            uuidOptionsPromptService.promptOptions(
+                options = categoryRepository.categories.keys.toList(),
+                prompt = "Выберите интересующую Вас категорию:"
+            )!!
+        )
     }
 
     @Service

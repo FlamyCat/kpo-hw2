@@ -3,13 +3,14 @@ package com.flamycat.kpohw2.editing.bankaccount
 import com.flamycat.kpohw2.editing.EditingService
 import com.flamycat.kpohw2.model.bankaccount.BankAccountDetails
 import com.flamycat.kpohw2.repositories.BankAccountRepository
-import com.flamycat.kpohw2.ui.promptUuid
+import com.flamycat.kpohw2.ui.UuidOptionsPromptService
 import org.springframework.stereotype.Service
 import java.util.*
 
 @Service
 class BankAccountEditingService(
-    private val bankAccountRepository: BankAccountRepository
+    private val bankAccountRepository: BankAccountRepository,
+    private val uuidOptionsPromptService: UuidOptionsPromptService
 ) {
     fun promptIdAndEdit() {
         if (bankAccountRepository.accounts.isEmpty()) {
@@ -39,8 +40,10 @@ class BankAccountEditingService(
     }
 
     private fun promptAccountId(): UUID {
-        print("Введите ID счёта, который нужно отредактировать (UUID): ")
-        return promptUuid()
+        return uuidOptionsPromptService.promptOptions(
+            options = bankAccountRepository.accounts.keys.toList(),
+            prompt = "Выберите интересующий Вас счет:"
+        )!!
     }
 
     private fun promptNewName(currentName: String): String {

@@ -2,12 +2,13 @@ package com.flamycat.kpohw2.deletion.categories
 
 import com.flamycat.kpohw2.deletion.DeletionService
 import com.flamycat.kpohw2.repositories.CategoryRepository
-import com.flamycat.kpohw2.ui.promptUuid
+import com.flamycat.kpohw2.ui.UuidOptionsPromptService
 import org.springframework.stereotype.Service
 
 @Service
 class CategoryDeletionService(
-    private val categoryRepository: CategoryRepository
+    private val categoryRepository: CategoryRepository,
+    private val uuidOptionsPromptService: UuidOptionsPromptService
 ) {
     @Suppress("DuplicatedCode")
     fun promptIdAndDelete() {
@@ -16,8 +17,11 @@ class CategoryDeletionService(
             return
         }
 
-        print("Введите ID интересующей Вас категории: ")
-        val categoryId = promptUuid()
+        val categoryId = uuidOptionsPromptService.promptOptions(
+            options = categoryRepository.categories.keys.toList(),
+            prompt = "Выберите интересующую Вас категорию:"
+        )!!
+
         val category = categoryRepository.categories[categoryId]
         if (category != null) {
             categoryRepository.deleteCategory(categoryId)

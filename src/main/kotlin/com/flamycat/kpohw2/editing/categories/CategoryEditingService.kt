@@ -5,14 +5,15 @@ import com.flamycat.kpohw2.model.MoneyFlowDirection
 import com.flamycat.kpohw2.model.category.CategoryDetails
 import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.ui.OptionsPromptService
-import com.flamycat.kpohw2.ui.promptUuid
+import com.flamycat.kpohw2.ui.UuidOptionsPromptService
 import org.springframework.stereotype.Service
 import java.util.*
 
 @Service
 class CategoryEditingService(
     private val categoryRepository: CategoryRepository,
-    private val optionsPromptService: OptionsPromptService
+    private val optionsPromptService: OptionsPromptService,
+    private val uuidOptionsPromptService: UuidOptionsPromptService
 ) {
 
     @Suppress("DuplicatedCode")
@@ -44,8 +45,10 @@ class CategoryEditingService(
     }
 
     private fun promptCategoryId(): UUID {
-        print("Введите ID категории, которую нужно отредактировать (UUID): ")
-        return promptUuid()
+        return uuidOptionsPromptService.promptOptions(
+            options = categoryRepository.categories.keys.toList(),
+            prompt = "Выберите интересующую Вас категорию:"
+        )!!
     }
 
     private fun promptNewName(currentName: String): String {
