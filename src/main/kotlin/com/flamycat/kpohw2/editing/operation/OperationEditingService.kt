@@ -3,7 +3,6 @@ package com.flamycat.kpohw2.editing.operation
 import com.flamycat.kpohw2.editing.EditingService
 import com.flamycat.kpohw2.model.MoneyFlowDirection
 import com.flamycat.kpohw2.model.operation.Operation
-import com.flamycat.kpohw2.model.operation.OperationDetails
 import com.flamycat.kpohw2.repositories.BankAccountRepository
 import com.flamycat.kpohw2.repositories.CategoryRepository
 import com.flamycat.kpohw2.repositories.OperationsRepository
@@ -48,7 +47,6 @@ class OperationEditingService(
         println("Текущие данные операции $operationId на счёте $accountId:")
         println(currentDetails.format())
 
-        val newType = promptNewType(currentDetails.type)
         val newAmount = promptNewAmount(currentDetails.amount)
         val newDate = promptNewDate(currentDetails.date)
         val newDescription = promptNewDescription(currentDetails.description)
@@ -59,8 +57,7 @@ class OperationEditingService(
             return
         }
 
-        val updatedDetails = OperationDetails(
-            type = newType,
+        val updatedDetails = currentDetails.copy(
             bankAccountId = accountId,
             amount = newAmount,
             date = newDate,
@@ -134,6 +131,8 @@ class OperationEditingService(
                     "(в формате YYYY-MM-DD, текущая: $currentDate. Оставьте пустой, если не хотите менять): "
         )
         var input = readln().trim()
+        if (input.isEmpty()) return currentDate
+
         val format = LocalDate.Format {
             year()
             char('-')
