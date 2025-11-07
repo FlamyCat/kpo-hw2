@@ -21,6 +21,10 @@ class KpoHw2Application(
                 )
                 selectedSubmenu!!.execute(Unit)
             } catch (e: Exception) {
+                if (e.message == "EOF has already been reached") {
+                    return
+                }
+
                 println("Произошла ошибка: ${e.message}")
                 e.printStackTrace()
                 return
