@@ -6,7 +6,6 @@ import com.flamycat.kpohw2.repositories.BankAccountRepository
 import com.flamycat.kpohw2.repositories.OperationsRepository
 import com.flamycat.kpohw2.ui.OptionsPromptService
 import com.flamycat.kpohw2.ui.UuidOptionsPromptService
-import com.flamycat.kpohw2.ui.promptUuid
 import org.springframework.stereotype.Service
 import java.util.*
 

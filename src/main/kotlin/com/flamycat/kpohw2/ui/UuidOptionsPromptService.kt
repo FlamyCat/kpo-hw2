@@ -1,7 +1,7 @@
 package com.flamycat.kpohw2.ui
 
 import org.springframework.stereotype.Service
-import java.util.UUID
+import java.util.*
 
 class UuidOption(val uuid: UUID): Option {
     override val title: String
@@ -17,7 +17,7 @@ class UuidOptionsPromptService(
             println(emptyListMessage)
             return null
         }
-        
+
         val selected = optionsPromptService.promptOptions(
             options = options.map(::UuidOption),
             prompt = prompt

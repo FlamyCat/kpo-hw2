@@ -45,8 +45,6 @@ class OperationsRepository(
 
     fun getOperationsForAccount(accountId: UUID): List<Operation>? = _operations[accountId]
 
-    fun getOperation(accountId: UUID, operationId: UUID) = _operations[accountId]?.find { it.id == operationId }
-
     fun deleteOperation(accountId: UUID, operationId: UUID) {
         _operations[accountId]?.removeIf { it.id == operationId }
     }
