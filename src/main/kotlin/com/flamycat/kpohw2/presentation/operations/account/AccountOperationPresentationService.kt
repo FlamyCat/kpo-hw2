@@ -15,6 +15,7 @@ class AccountOperationPresentationService(
     private val optionsPromptService: OptionsPromptService
 ) {
     fun promptAccountAndExecuteNextAction() {
+        print("Введите ID интересующего Вас счета: ")
         val accountId = promptUuid()
         val operations = operationsRepository.getOperationsForAccount(accountId)
         if (operations.isNullOrEmpty()) {

@@ -16,6 +16,7 @@ class CategoryDeletionService(
             return
         }
 
+        print("Введите ID интересующей Вас категории: ")
         val categoryId = promptUuid()
         val category = categoryRepository.categories[categoryId]
         if (category != null) {

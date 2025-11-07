@@ -19,6 +19,7 @@ class SpecificCategoryPresentationService(private val categoryRepository: Catego
     }
 
     fun promptIdAndShow() {
+        print("Введите ID интересующей Вас категории: ")
         displayCategoryDetails(promptUuid())
     }
 

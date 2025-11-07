@@ -18,6 +18,7 @@ class OperationDeletionService(
             return
         }
 
+        print("Введите ID интересующего Вас счета: ")
         val accountId = promptUuid()
         val operations = operationsRepository.getOperationsForAccount(accountId)
         if (operations.isNullOrEmpty()) {
@@ -25,6 +26,7 @@ class OperationDeletionService(
             return
         }
 
+        print("Введите ID интересующей Вас операции: ")
         val operationId = promptUuid()
         val operation = operations.find { it.id == operationId }
         if (operation == null) {

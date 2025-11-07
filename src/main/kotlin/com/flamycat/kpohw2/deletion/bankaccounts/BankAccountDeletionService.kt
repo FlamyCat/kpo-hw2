@@ -15,6 +15,7 @@ class BankAccountDeletionService(
             println("В банке не зарегистрировано счетов, нечего удалять")
             return
         }
+        print("Введите интересующий Вас номер счета: ")
         val accountId = promptUuid()
         val account = bankAccountRepository.accounts[accountId]
         if (account != null) {
