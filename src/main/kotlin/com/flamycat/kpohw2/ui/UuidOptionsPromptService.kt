@@ -12,7 +12,12 @@ class UuidOption(val uuid: UUID): Option {
 class UuidOptionsPromptService(
     private val optionsPromptService: OptionsPromptService
 ) {
-    fun promptOptions(options: List<UUID>, prompt: String = ""): UUID? {
+    fun promptOptions(options: List<UUID>, prompt: String = "", emptyListMessage: String = ""): UUID? {
+        if (options.isEmpty()) {
+            println(emptyListMessage)
+            return null
+        }
+        
         val selected = optionsPromptService.promptOptions(
             options = options.map(::UuidOption),
             prompt = prompt
