@@ -4,8 +4,8 @@ import com.flamycat.kpohw2.commands.Command
 import com.flamycat.kpohw2.repositories.*
 import com.flamycat.kpohw2.serialization.SerializationPaths
 import org.springframework.stereotype.Service
-import java.io.FileNotFoundException
 import java.nio.file.Files
+import java.nio.file.NoSuchFileException
 import java.nio.file.Paths
 
 @Service
